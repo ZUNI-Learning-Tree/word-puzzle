@@ -3,113 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word Curious</title>
-<meta name="claude:search" content="Word Curious is a free, ad-free word guessing game for kids from ZUNI, with a curious frog mascot. Players guess a hidden word in six tries, with green and yellow tiles showing which letters are right. Kids pick their grade, from kindergarten sight words to high school vocabulary, and teachers can type their own vocabulary words with clues to make a word of the day.">
+<title>Curious Vocab</title>
+<meta name="claude:search" content="Curious Vocab is a free, ad-free set of vocabulary word games for kids from ZUNI and the Get Curious frog: Curious Word (guess the word in six tries), Curious Search (word search) and Curious Cross (crossword), using grade-level sight words and vocabulary from kindergarten to 12th grade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4fbea,#0f1f17);--card:light-dark(#ffffff,#18301f);--ink:light-dark(#173018,#eef7e6);--soft:light-dark(#5b6f58,#a9bfa3);--leaf:#7cb82f;--deep:light-dark(#2f6b1f,#9ad456);--sky:light-dark(#1f7fc9,#6cb8f0);--hit:#2563eb;--near:#e8730c;--miss:light-dark(#8b958a,#4a5a4c);--line:light-dark(#d5e5c6,#2d4a33)}
+:root{color-scheme:light dark;
+--pg:#99B83B;--orange:#F7941D;--forest:#214E1F;--sage:#D9E8B3;
+--bg:light-dark(#ffffff,#0f1d0e);--card:light-dark(#ffffff,#1a2e19);--ink:light-dark(#214E1F,#eef6dd);--soft:light-dark(#4f6a3f,#b4c8a0);--line:light-dark(#cfe0a6,#36502f);
+--hit:light-dark(#214E1F,#99B83B);--hitInk:light-dark(#ffffff,#0f1d0e);--near:#F7941D;--nearInk:#214E1F;--miss:light-dark(#8a958c,#4b5a4d);
+--accent:light-dark(#214E1F,#c4dc7a);
+--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='black' stroke='black' stroke-linecap='round'%3E%3Cellipse cx='12' cy='17' rx='4.2' ry='3.6' stroke='none'/%3E%3Cpath d='M12 15L5 8M12 14L10 4.5M12 14L14 4.5M12 15L19 8' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='4.6' cy='7.6' r='2.1' stroke='none'/%3E%3Ccircle cx='9.8' cy='3.9' r='2.1' stroke='none'/%3E%3Ccircle cx='14.2' cy='3.9' r='2.1' stroke='none'/%3E%3Ccircle cx='19.4' cy='7.6' r='2.1' stroke='none'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Urbanist,system-ui,sans-serif;overflow-x:clip}
-button,input,textarea,select{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
-header{background:var(--deep);color:#fff;padding:14px 16px}
-:root{--hd:light-dark(#2f6b1f,#1d4a14)}header{background:var(--hd)}
+.fp{display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--print) center/contain no-repeat;mask:var(--print) center/contain no-repeat;vertical-align:-.12em}
+/* frog-print trails down both sides on wide screens */
+.trail{position:fixed;top:0;bottom:0;width:70px;pointer-events:none;display:none;z-index:0}
+.trail i{position:absolute;width:26px;height:26px;background:var(--pg);opacity:.28;-webkit-mask:var(--print) center/contain no-repeat;mask:var(--print) center/contain no-repeat}
+@media (min-width:980px){.trail{display:block}}
+.trail.l{left:18px}.trail.r{right:18px}
+header{background:var(--pg);color:#214E1F;padding:12px 16px;position:relative;z-index:1}
 .hd{max-width:760px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{width:56px;height:56px;border-radius:50%;background:#fff;flex:none}
 .hd h1{margin:0;font-size:28px;line-height:1.05;font-weight:800;flex:1 1 200px}
-.hd h1 small{display:block;font-size:15px;font-weight:600;opacity:.85}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.15);color:#fff;font-weight:700}
-.tabs button[aria-pressed=true]{background:#fff;color:#2f6b1f}
-</style>
-<header><div class="hd">
-<img class="logo" src="data:image/webp;base64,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" width="56" height="56" alt="">
-<h1>Word Curious<small>Guess the word in 6 tries · from ZUNI</small></h1>
-<nav class="tabs"><button id="tPlay" aria-pressed="true">Play</button><button id="tTeach" aria-pressed="false">For teachers</button><button id="bStats" aria-pressed="false">My stats &amp; words</button></nav>
-</div></header>
-
-<style>
-main{max-width:760px;margin:auto;padding:16px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
+.hd h1 small{display:block;font-size:15px;font-weight:700;opacity:.85}
+.hbtn{border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.55);color:#214E1F;font-weight:800}
+.games{max-width:760px;margin:12px auto 0;padding:0 16px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.games button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:46px;font-weight:800;display:flex;align-items:center;gap:6px}
+.games button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+main{max-width:760px;margin:auto;padding:12px 16px 20px;position:relative;z-index:1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:10px}
 .lv{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700}
 .gl{font-weight:800;color:var(--soft)}
-.lv[aria-pressed=true]{border-color:var(--leaf);background:var(--leaf);color:#fff}
-#tag{font-weight:700;color:var(--soft);text-align:center;margin:0 0 10px}
+.lv[aria-pressed=true]{border-color:var(--pg);background:var(--pg);color:#214E1F}
+.tagline{font-weight:700;color:var(--soft);text-align:center;margin:0 0 10px}
+.msg{min-height:26px;text-align:center;font-weight:700;margin:0 0 8px}
+.act{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:48px;font-weight:800;font-size:16px}
+.act.hint{border-color:var(--orange);color:light-dark(#8a4d00,#f8b25a)}
+.act.big{flex:1;border-color:var(--forest);background:var(--forest);color:#fff;font-size:18px}
+:root{--forestBtn:light-dark(#214E1F,#3f7a2c)}.act.big{background:var(--forestBtn);border-color:var(--forestBtn)}
+.act:disabled{opacity:.45;cursor:default}
+.acts{display:flex;gap:8px;justify-content:center;margin:0 auto 8px;max-width:440px;flex-wrap:wrap}
+.hintline{text-align:center;font-weight:700;color:var(--accent);margin:0 0 6px}
+.hintline:empty{display:none}
+.go{border:0;border-radius:999px;background:var(--forestBtn);color:#fff;font-weight:800;padding:12px 22px;min-height:48px;margin-top:8px}
+.note{font-size:14px;color:var(--soft)}
+.done{display:none;margin:16px auto 0;max-width:520px;background:var(--card);border:3px solid var(--pg);border-radius:18px;padding:16px;text-align:center}
+.done h2{margin:0 0 4px;font-size:26px;line-height:1.1}
+.done .w{font-size:32px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.done p{margin:6px 0}
+.done .fps{color:var(--pg);font-size:22px;letter-spacing:6px}
+.how{font-size:14px;color:var(--soft);text-align:center;margin-top:14px}
+.how b{padding:1px 7px;border-radius:5px}
+.how .hit{color:var(--hitInk)}.how .near{color:var(--nearInk)}.how .miss{color:#fff}
+
+/* Curious Word */
 #board{display:grid;gap:7px;justify-content:center;margin:0 auto 14px}
 .row{display:grid;gap:7px;grid-auto-flow:column}
-.tile{width:min(14vw,58px);aspect-ratio:1;display:grid;place-items:center;border:3px solid var(--line);border-radius:12px;background:var(--card);font-size:min(7vw,30px);font-weight:800;text-transform:uppercase}
+.tile{position:relative;width:min(13vw,56px);aspect-ratio:1;display:grid;place-items:center;border:3px solid var(--line);border-radius:12px;background:var(--card);font-size:min(7vw,30px);font-weight:800;text-transform:uppercase}
 .tile.f{border-color:var(--soft)}
-.tile.hit,.tile.near,.tile.miss{color:#fff;border-color:transparent}
-.tile{position:relative}
-.tile.hit::after,.tile.near::after{position:absolute;top:3px;right:5px;font-size:min(3vw,13px);line-height:1}
-.tile.hit::after{content:'★'}
-.tile.near::after{content:'●'}
-.hit{background:var(--hit)!important}.near{background:var(--near)!important}.miss{background:var(--miss)!important}
+.tile.hit,.tile.near,.tile.miss{border-color:transparent}
+.hit{background:var(--hit)!important;color:var(--hitInk)}.near{background:var(--near)!important;color:var(--nearInk)}.miss{background:var(--miss)!important;color:#fff}
+.tile.hit::after{content:'';position:absolute;top:2px;right:2px;width:min(4.6vw,20px);height:min(4.6vw,20px);background:light-dark(var(--pg),#214E1F);-webkit-mask:var(--print) center/contain no-repeat;mask:var(--print) center/contain no-repeat}
+.tile.near::after{content:'●';position:absolute;top:2px;right:5px;font-size:min(2.6vw,11px);line-height:1}
 .tile.pop{animation:pop .25s}
 @keyframes pop{50%{transform:scale(1.12)}}
 .row.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-#msg{min-height:28px;text-align:center;font-weight:700;margin:0 0 8px}
 #kb{display:grid;gap:6px;max-width:560px;margin:0 auto}
 .kr{display:flex;gap:5px;justify-content:center}
-.k{flex:1 1 0;max-width:46px;min-height:52px;border:0;border-radius:10px;background:light-dark(#dfe9d4,#2c4632);font-weight:800;font-size:18px;text-transform:uppercase}
-.k.hit,.k.near,.k.miss{color:#fff}
+.k{flex:1 1 0;max-width:46px;min-height:52px;border:0;border-radius:10px;background:light-dark(#e3eecb,#2b4228);font-weight:800;font-size:18px;text-transform:uppercase}
 .k.wide{max-width:76px;flex-grow:1.6;font-size:14px}
-#acts{display:flex;gap:8px;justify-content:center;margin:0 auto 8px;max-width:420px}
-.act{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:48px;font-weight:800;font-size:16px}
-.act#bHint{border-color:#f5a21b;color:light-dark(#9a5a00,#f5b84a)}
-.act.big{flex:1;border-color:#2f7d32;background:#2f7d32;color:#fff;font-size:18px}
-.act:disabled{opacity:.45;cursor:default}
-#hintline{min-height:0;text-align:center;font-weight:700;color:var(--deep);margin:0 0 6px}
-#hintline:empty{display:none}
+
+/* Curious Search */
+#sgrid{display:grid;gap:3px;margin:0 auto 12px;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,var(--gw))}
+.sc{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:var(--card);border:2px solid var(--line);font-weight:800;text-transform:uppercase;font-size:var(--fs);cursor:pointer}
+.sc.sel{background:var(--sage);border-color:var(--pg);color:#214E1F}
+.sc.f0{background:var(--hit);color:var(--hitInk);border-color:transparent}
+.sc.f1{background:var(--near);color:var(--nearInk);border-color:transparent}
+.sc.start{outline:3px solid var(--orange);outline-offset:-3px}
+#slist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px;padding:0;list-style:none}
+#slist li{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+#slist li.got{border-color:var(--pg);color:var(--soft);text-decoration:line-through}
+#slist li.got .fp{color:var(--pg);margin-inline-end:4px}
+
+/* Curious Cross */
+#cgrid{display:grid;gap:3px;margin:0 auto 12px;width:min(100%,var(--gw))}
+.cc{aspect-ratio:1;position:relative}
+.cc input{width:100%;height:100%;border:2px solid var(--soft);border-radius:7px;background:var(--card);text-align:center;font-weight:800;font-size:var(--fs);text-transform:uppercase;padding:0;caret-color:transparent}
+.cc input:focus{outline:none;border-color:var(--orange);background:light-dark(#fff3e3,#3a2a12)}
+.cc.on input{background:light-dark(#eef6d8,#24391f)}
+.cc.on input:focus{background:light-dark(#fff3e3,#3a2a12)}
+.cc.bad input{border-color:#c0392b;color:#c0392b}
+.cc.good input{background:var(--hit);color:var(--hitInk);border-color:transparent}
+.cc b{position:absolute;top:1px;left:4px;font-size:11px;line-height:1;pointer-events:none;color:var(--soft)}
+.cc.good b{color:var(--hitInk)}
+.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px;margin-bottom:8px}
+.clues h3{margin:0 0 4px;font-size:18px}
+.clues ol{margin:0;padding:0;list-style:none}
+.clues li{padding:6px 8px;border-radius:10px;cursor:pointer;line-height:1.35}
+.clues li.cur{background:var(--sage);color:#214E1F}
+.clues li.ok{color:var(--soft)}
+.clues li.ok::after{content:'';display:inline-block;width:1em;height:1em;margin-inline-start:6px;background:var(--pg);-webkit-mask:var(--print) center/contain no-repeat;mask:var(--print) center/contain no-repeat;vertical-align:-.12em}
+.clues li span{font-weight:800;margin-inline-end:4px}
+
+/* stats & words */
 #stats{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
 #stats[hidden]{display:none}
-.sbox{background:var(--card);border-radius:18px;padding:18px;width:min(100%,420px);text-align:center}
+.sbox{background:var(--card);border-radius:18px;padding:18px;width:min(100%,440px);text-align:center;max-height:90vh;overflow:auto}
 .sbox h2{margin:0 0 10px;font-size:24px}
+.sbox h3{margin:14px 0 4px;font-size:18px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .nums b{display:block;font-size:26px;line-height:1.1}
 .nums span{font-size:13px;color:var(--soft)}
 .dist{display:grid;gap:4px;text-align:start;font-weight:700;font-size:14px}
 .dr{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;align-items:center}
 .dr i{display:block;background:var(--miss);color:#fff;font-style:normal;padding:2px 8px;border-radius:6px;min-width:26px;text-align:end}
-.dr i.now{background:var(--hit)}
-.sbox{max-height:90vh;overflow:auto}
-.wlh{margin:14px 0 4px;font-size:18px}.wlh span{color:var(--soft);font-size:15px}
+.dr i.now{background:var(--hit);color:var(--hitInk)}
 .wl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .wc{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 10px;min-height:44px;font-size:20px;font-weight:800;display:grid;line-height:1.1}
 .wc small{font-size:11px;font-weight:700;color:var(--soft)}
-.wc.ok{border-color:var(--hit)}.wc.no{border-color:var(--near)}
-#done{display:none;margin:16px auto 0;max-width:520px;background:var(--card);border:3px solid var(--leaf);border-radius:18px;padding:16px;text-align:center}
-#done h2{margin:0 0 4px;font-size:26px;line-height:1.1}
-#done .w{font-size:32px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
-#done p{margin:6px 0}
-.go{border:0;border-radius:999px;background:var(--sky);color:#fff;font-weight:800;padding:12px 22px;min-height:48px;margin-top:8px}
-.how{font-size:14px;color:var(--soft);text-align:center;margin-top:14px}
-.how b{padding:0 6px;border-radius:5px;color:#fff}
-</style>
-<main id="play">
-<div class="bar" id="levels"></div>
-<p id="tag"></p>
-<div id="board" aria-label="Game board"></div>
-<div id="acts"><button class="act" id="bHint">Hint</button><button class="act big" id="bEnter">Enter</button><button class="act" id="bBack" aria-label="Delete a letter">⌫ Delete</button></div>
-<p id="hintline" aria-live="polite"></p>
-<p id="msg" role="status" aria-live="polite"></p>
-<div id="kb" aria-label="Keyboard"></div>
-<div id="done"></div>
-<div id="stats" role="dialog" aria-modal="true" aria-labelledby="stH" hidden><div class="sbox"><h2 id="stH">My stats</h2><div id="stBody"></div><button class="go" id="stClose">Close</button></div></div>
-<p class="how"><b class="hit">★ Blue</b> right letter, right spot · <b class="near">● Orange</b> in the word, wrong spot · <b class="miss">Gray</b> not in the word</p>
-</main>
+.wc.ok{border-color:var(--pg)}.wc.no{border-color:var(--orange)}
 
-<style>
+/* teachers */
 #teach{display:none}
 #teach h2{font-size:26px;margin:0 0 6px;line-height:1.1}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
@@ -119,14 +140,67 @@ textarea{min-height:180px}
 .opts{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .opts label{display:flex;gap:6px;align-items:center;font-weight:600;margin:0;min-height:44px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.sec{border:2px solid var(--sky);background:transparent;color:var(--sky);border-radius:999px;font-weight:800;padding:10px 18px;min-height:48px}
+.sec{border:2px solid var(--forestBtn);background:transparent;color:var(--accent);border-radius:999px;font-weight:800;padding:10px 18px;min-height:48px}
 #link{word-break:break-all;font-size:13px;color:var(--soft)}
-.note{font-size:14px;color:var(--soft)}
+.foot{text-align:center;margin:18px 0 6px}
+.foot button{border:0;background:none;color:var(--soft);text-decoration:underline;font-weight:700;min-height:44px}
 </style>
+</head>
+<body>
+<div class="trail l" aria-hidden="true"></div><div class="trail r" aria-hidden="true"></div>
+<header><div class="hd">
+<img class="logo" src="data:image/webp;base64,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" width="56" height="56" alt="">
+<h1>Curious Vocab<small>Word games for every grade · from ZUNI</small></h1>
+<button class="hbtn" id="bStats">My stats &amp; words</button>
+</div></header>
+<nav class="games" aria-label="Games">
+<button data-g="word" aria-pressed="true">🔤 Curious Word</button>
+<button data-g="search" aria-pressed="false">🔍 Curious Search</button>
+<button data-g="cross" aria-pressed="false">✏️ Curious Cross</button>
+</nav>
+
+<main id="play">
+<div class="bar" id="levels"></div>
+
+<section id="gWord">
+<p class="tagline" id="tag"></p>
+<div id="board" aria-label="Game board"></div>
+<div class="acts"><button class="act hint" id="bHint">Hint</button><button class="act big" id="bEnter">Enter</button><button class="act" id="bBack" aria-label="Delete a letter">⌫ Delete</button></div>
+<p class="hintline" id="hintline" aria-live="polite"></p>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<div id="kb" aria-label="Keyboard"></div>
+<div class="done" id="done"></div>
+<p class="how"><b class="hit"><span class="fp"></span> Dark green</b> right letter, right spot · <b class="near">● Orange</b> in the word, wrong spot · <b class="miss">Gray</b> not in the word</p>
+</section>
+
+<section id="gSearch" hidden>
+<p class="tagline" id="stag"></p>
+<ul id="slist" aria-label="Words to find"></ul>
+<div id="sgrid" role="grid" aria-label="Word search"></div>
+<p class="hintline" id="smeaning" aria-live="polite"></p>
+<div class="acts"><button class="act hint" id="sHintB">Hint</button><button class="act" id="sNew">New puzzle</button></div>
+<div class="done" id="sdone"></div>
+<p class="how">Drag across a word, or tap its first letter and then its last letter.</p>
+</section>
+
+<section id="gCross" hidden>
+<p class="tagline" id="ctag"></p>
+<div id="cgrid" aria-label="Crossword"></div>
+<p class="msg" id="cmsg" role="status" aria-live="polite"></p>
+<div class="acts"><button class="act hint" id="cHint">Hint</button><button class="act big" id="cCheck">Check</button><button class="act" id="cNew">New puzzle</button></div>
+<div class="clues" id="clues"></div>
+<div class="done" id="cdone"></div>
+<p class="how">Tap a clue or a square, then type. Tap the same square again to switch between across and down.</p>
+</section>
+
+<div id="stats" role="dialog" aria-modal="true" aria-labelledby="stH" hidden><div class="sbox"><h2 id="stH">My stats</h2><div id="stBody"></div><button class="go" id="stClose">Close</button></div></div>
+<p class="foot" id="footT"><button id="tTeach">For teachers: make your own word list</button></p>
+</main>
+
 <main id="teach">
 <div class="panel">
 <h2>Make a word list</h2>
-<p class="note">Type one word per line. Add a clue or meaning after a colon, like <b>habitat: the natural home of an animal</b>. Words can be 3 to 8 letters. Each word shows its clue after the game, so students learn the meaning too.</p>
+<p class="note">Type one word per line. Add a clue or meaning after a colon, like <b>habitat: the natural home of an animal</b>. Words can be 3 to 10 letters. Your list works in all three games.</p>
 <label for="tTitle">List name</label>
 <input type="text" id="tTitle" placeholder="Mrs. Smith's Science Words">
 <label for="tWords">Words and clues</label>
@@ -134,9 +208,9 @@ textarea{min-height:180px}
 <div class="opts">
 <label><input type="radio" name="sched" id="sDay" checked> One new word each day, in order</label>
 <label><input type="radio" name="sched" id="sAll"> Students can play every word</label>
-<label><input type="checkbox" id="sHint"> Show the clue before guessing</label>
+<label><input type="checkbox" id="sHint"> Show the clue before guessing (Curious Word)</label>
 </div>
-<div class="btns"><button class="go" id="bTry">Play this list now</button><button class="sec" id="bLink">Copy student link</button><button class="sec" id="bClear">Back to ZUNI words</button></div>
+<div class="btns"><button class="go" id="bTry">Play this list now</button><button class="sec" id="bLink">Copy student link</button><button class="sec" id="bClear">Back to ZUNI words</button><button class="sec" id="bBackPlay">Back to games</button></div>
 <p id="tMsg" class="note" role="status" aria-live="polite"></p>
 <p id="link"></p>
 </div>
@@ -145,60 +219,74 @@ textarea{min-height:180px}
 
 <script>
 {
-const LV=[
-{id:"k",name:"K",len:3,words:[["the", "a word we use before a thing, like the dog"], ["and", "a word that joins things, like you and me"], ["you", "the person I am talking to"], ["can", "able to do something"], ["see", "to look with your eyes"], ["big", "large, not small"], ["run", "to move fast on your feet"], ["for", "meant to go to, like a gift for you"], ["not", "the opposite of is, like it is not cold"], ["red", "the color of a fire truck"], ["two", "the number after one"], ["one", "the number before two"], ["out", "not inside"], ["get", "to go and bring something"], ["did", "the past of do"], ["all", "every one"], ["are", "a word like is, for more than one"], ["ate", "the past of eat"], ["but", "a word that shows something different is coming"], ["eat", "to have food"], ["new", "not old"], ["now", "right at this time"], ["our", "belonging to us"], ["saw", "the past of see"], ["say", "to speak words"], ["she", "a word for a girl or woman"], ["too", "also"], ["was", "the past of is"], ["who", "a word for asking about a person"], ["yes", "the opposite of no"]]},
-{id:"g1",name:"1st",len:4,words:[["like", "to enjoy something"], ["play", "to have fun with a game or toy"], ["look", "to use your eyes"], ["come", "to move toward someone"], ["said", "the past of say"], ["have", "to own or hold something"], ["they", "some people or things"], ["went", "the past of go"], ["what", "a word for asking about a thing"], ["will", "it is going to happen"], ["this", "the one here"], ["that", "the one over there"], ["with", "together, like play with me"], ["from", "where something starts, like a gift from Grandma"], ["help", "to do something for someone"], ["jump", "to push off the ground into the air"], ["down", "the opposite of up"], ["here", "in this place"], ["make", "to build or create"], ["find", "to discover something"], ["blue", "the color of the sky"], ["away", "not here"], ["into", "going inside"], ["must", "have to"], ["want", "to wish for something"], ["came", "the past of come"], ["good", "nice or well done"], ["ride", "to sit on and move, like a bike"], ["soon", "in a short time"]]},
-{id:"g2",name:"2nd",len:5,words:[["found", "the past of find"], ["green", "the color of grass"], ["right", "correct, or the opposite of left"], ["sleep", "to rest with your eyes closed"], ["their", "belonging to them"], ["these", "the ones here"], ["those", "the ones over there"], ["which", "a word for asking about a choice"], ["would", "a word for something you might do"], ["write", "to put words on paper"], ["first", "before all the others"], ["about", "having to do with, like a book about dogs"], ["again", "one more time"], ["could", "was able to"], ["every", "each one"], ["going", "moving from one place to another"], ["thank", "to tell someone you are glad they helped"], ["think", "to use your mind"], ["where", "a word for asking about a place"], ["under", "below something"], ["there", "in that place"], ["white", "the color of snow"], ["three", "the number after two"], ["small", "little"], ["seven", "the number after six"], ["never", "not ever"], ["light", "it helps you see"], ["start", "to begin"], ["today", "this day"], ["carry", "to hold and take somewhere"]]},
-{id:"g3",name:"3rd",len:5,words:[["brave", "not afraid to face danger"], ["brief", "short, not taking much time"], ["chart", "a picture that shows information"], ["claim", "to say something is true"], ["equal", "the same in amount or size"], ["event", "something that happens"], ["habit", "something you do often without thinking"], ["label", "a tag that names something"], ["local", "near where you live"], ["model", "a small copy of something"], ["moist", "a little bit wet"], ["plain", "simple, with nothing extra"], ["solid", "firm and keeps its shape"], ["solve", "to find the answer"], ["steep", "rising or falling sharply"], ["swift", "very fast"], ["whole", "all of something"], ["share", "to give part of something to others"], ["focus", "to pay close attention"], ["alert", "watching carefully and ready to act"]]},
-{id:"g4",name:"4th",len:5,words:[["adapt", "to change to fit a new place or situation"], ["cause", "what makes something happen"], ["cycle", "events that repeat in the same order"], ["honor", "great respect"], ["orbit", "the path one object travels around another in space"], ["prove", "to show that something is true"], ["react", "to act in response to something"], ["trait", "a quality that makes someone who they are"], ["value", "how much something is worth"], ["vivid", "bright and clear"], ["fable", "a short story that teaches a lesson"], ["theme", "the main message of a story"], ["force", "a push or a pull"], ["solar", "having to do with the sun"], ["lunar", "having to do with the moon"], ["graph", "a drawing that shows numbers or data"], ["cliff", "a steep wall of rock"], ["delta", "land formed where a river meets the sea"], ["coast", "land next to the sea"], ["state", "a part of a country with its own government"]]},
-{id:"g5",name:"5th",len:5,words:[["logic", "clear, careful thinking"], ["unite", "to join together"], ["rural", "in the country, not a city"], ["urban", "in or about a city"], ["ratio", "a comparison of two amounts"], ["quote", "the exact words someone said"], ["prose", "ordinary writing, not poetry"], ["verse", "lines of poetry"], ["trade", "to exchange one thing for another"], ["vapor", "a liquid turned into a gas"], ["drama", "a play performed by actors"], ["liter", "a metric unit for measuring liquid"], ["meter", "a metric unit for measuring length"], ["input", "what goes into something"], ["adopt", "to take as your own"], ["humid", "warm and damp air"], ["query", "a question"], ["colon", "the punctuation mark that looks like two dots"], ["boast", "to brag"], ["grasp", "to hold tightly, or to understand"]]},
-{id:"g6",name:"6th",len:6,words:[["adjust", "to change a little to make it fit or work"], ["define", "to tell exactly what something means"], ["detail", "a small piece of information"], ["effect", "a result of a cause"], ["expand", "to grow larger"], ["factor", "something that helps cause a result"], ["income", "money you earn"], ["method", "a way of doing something"], ["region", "an area of land"], ["revise", "to change writing to make it better"], ["source", "where information comes from"], ["symbol", "something that stands for something else"], ["select", "to choose"], ["reason", "why something happens"], ["origin", "where something began"], ["design", "a plan for how something will look or work"], ["signal", "a sign or message"], ["rhythm", "a pattern of beats"], ["accent", "a way of saying words that shows where someone is from"], ["survey", "a set of questions asked to many people"]]},
-{id:"g7",name:"7th",len:6,words:[["debate", "a discussion where people give reasons for different sides"], ["evolve", "to change slowly over time"], ["impact", "a strong effect"], ["intent", "what you plan or mean to do"], ["motive", "the reason someone does something"], ["theory", "an idea that explains how something works"], ["verify", "to check that something is true"], ["policy", "a rule or plan a group follows"], ["status", "position or condition"], ["resist", "to fight against"], ["biased", "favoring one side unfairly"], ["mutate", "to change in genes"], ["tissue", "a group of cells that work together"], ["decade", "ten years"], ["empire", "many lands ruled by one leader"], ["export", "to sell goods to another country"], ["import", "to bring in goods from another country"], ["clause", "part of a sentence with a subject and a verb"], ["simile", "a comparison that uses like or as"], ["formal", "proper and serious"]]},
-{id:"g8",name:"8th",len:6,words:[["ironic", "the opposite of what you would expect"], ["stanza", "a group of lines in a poem"], ["satire", "humor that pokes fun at people or ideas to criticize them"], ["thesis", "the main claim of an essay"], ["reform", "a change to make something better"], ["treaty", "an agreement between nations"], ["tariff", "a tax on goods brought in from another country"], ["linear", "in a straight line"], ["enzyme", "a protein that speeds up reactions in living things"], ["volume", "the amount of space something takes up"], ["refute", "to prove something is wrong"], ["mosaic", "a picture made of many small pieces"], ["patent", "the right to own an invention"], ["sphere", "a round 3D shape like a ball"], ["vertex", "a corner point where lines meet"], ["sector", "one part of an economy or area"], ["allege", "to claim something without proof"], ["neuron", "a nerve cell"], ["deduce", "to figure out by reasoning"], ["parody", "a funny imitation"]]},
-{id:"g9",name:"9th",len:7,words:[["analyze", "to study the parts closely to understand the whole"], ["concept", "a general idea"], ["context", "the words or situation around something that explain its meaning"], ["evident", "easy to see or understand"], ["opinion", "what someone believes or feels"], ["passage", "a short section of writing"], ["predict", "to say what you think will happen"], ["process", "a series of steps"], ["quality", "how good something is"], ["require", "to need"], ["respond", "to answer or react"], ["segment", "one part of something"], ["similar", "almost the same"], ["outcome", "the result"], ["express", "to show a thought or feeling"], ["achieve", "to reach a goal"], ["compare", "to look at how things are alike and different"], ["observe", "to watch carefully"], ["purpose", "the reason something is done"], ["primary", "first or most important"]]},
-{id:"g10",name:"10th",len:7,words:[["justify", "to give good reasons for something"], ["sustain", "to keep something going"], ["ethical", "right and fair"], ["dynamic", "always changing and active"], ["inquiry", "a question or investigation"], ["insight", "a deep understanding"], ["logical", "making sense, following reason"], ["perform", "to carry out or present"], ["revenue", "money a business or government takes in"], ["dialect", "a form of a language used in one place or group"], ["imagery", "words that create pictures in the mind"], ["mitosis", "the way a cell divides into two cells"], ["isotope", "a form of an element with a different number of neutrons"], ["monarch", "a king or queen"], ["deficit", "a shortfall, when there is less than needed"], ["subsidy", "money a government gives to support something"], ["protest", "to speak out against something"], ["abolish", "to end something officially"], ["anatomy", "the study of the body and its parts"], ["synonym", "a word that means the same as another word"]]},
-{id:"g11",name:"11th",len:7,words:[["nuanced", "showing small, careful differences"], ["cynical", "believing people act only for themselves"], ["paradox", "a statement that seems to contradict itself but may be true"], ["oratory", "the skill of public speaking"], ["mandate", "an official order"], ["federal", "having to do with the national government"], ["tyranny", "cruel and unfair rule"], ["liberty", "freedom"], ["verdict", "the decision in a trial"], ["statute", "a written law"], ["premise", "an idea an argument is built on"], ["fallacy", "a mistake in reasoning"], ["thermal", "having to do with heat"], ["kinetic", "having to do with motion"], ["entropy", "the amount of disorder in a system"], ["integer", "a whole number"], ["tangent", "a line that touches a curve at one point"], ["diction", "a writer's choice of words"], ["cadence", "the rhythm of speech"], ["empathy", "understanding how someone else feels"]]},
-{id:"g12",name:"12th",len:7,words:[["tenuous", "weak or thin"], ["zealous", "very eager and passionate"], ["verbose", "using too many words"], ["concise", "short and clear"], ["insular", "cut off from new ideas"], ["exploit", "to use unfairly for your own gain"], ["implore", "to beg strongly"], ["refrain", "to stop yourself from doing something"], ["adamant", "refusing to change your mind"], ["archaic", "very old and no longer used"], ["brevity", "shortness"], ["cordial", "warm and friendly"], ["deplete", "to use up"], ["emulate", "to copy someone you admire"], ["impasse", "a point where no progress can be made"], ["lenient", "not strict"], ["mundane", "ordinary and dull"], ["obscure", "not well known"], ["tedious", "long and boring"], ["complex", "made of many connected parts"]]}
-];
+const LV=[{"id":"k","name":"K","wl":[3,4],"words":[["and","a word that joins things, like you and me","s"],["away","to another place, gone from here","s"],["big","large, not small","s"],["blue","the color of the sky","s"],["can","able to do something","s"],["come","to move toward someone","s"],["down","toward the ground, the opposite of up","s"],["find","to look for something and get it","s"],["for","meant to go to someone, like a gift for you","s"],["funny","something that makes you laugh","s"],["go","to move from one place to another","s"],["help","to make something easier for someone","s"],["here","in this place","s"],["in","inside something","s"],["is","a word that tells about something, like the cat is soft","s"],["it","a word for a thing","s"],["jump","to push off the ground with your feet","s"],["little","small","s"],["look","to use your eyes","s"],["make","to build or create something","s"],["me","a word for myself","s"],["my","belonging to me","s"],["not","a word that means no, like it is not cold","s"],["one","the number 1","s"],["play","to have fun with a game or toy","s"],["red","the color of a strawberry","s"],["run","to move fast on your feet","s"],["said","the past of say","s"],["see","to look with your eyes","s"],["the","a word we use before a thing, like the dog","s"],["three","the number 3","s"],["to","toward, like go to school","s"],["two","the number 2","s"],["up","toward the sky, the opposite of down","s"],["we","you and I together","s"],["where","a word for asking about a place","s"],["yellow","the color of a banana","s"],["you","the person I am talking to","s"],["all","every one","s"],["am","a word we use with I, like I am happy","s"],["are","a word we use with you, we, or they, like we are friends","s"],["at","in or near a place, like at school","s"],["ate","the past of eat","s"],["be","to act or feel a way, like be kind","s"],["black","the color of the night sky","s"],["brown","the color of chocolate","s"],["but","a word that shows something different, like small but strong","s"],["came","the past of come","s"],["did","the past of do","s"],["do","to act or make something happen","s"],["eat","to chew and swallow food","s"],["four","the number 4","s"],["get","to go and bring something back","s"],["good","nice, or done the right way","s"],["have","to own or hold something","s"],["he","a word for a boy or man","s"],["into","going inside something","s"],["like","to enjoy something","s"],["must","to have to do something","s"],["new","not old","s"],["no","the opposite of yes","s"],["now","right at this time","s"],["on","on top of something","s"],["our","belonging to us","s"],["out","not inside","s"],["please","a kind word we say when we ask for something","s"],["pretty","nice to look at","s"],["ran","the past of run","s"],["ride","to sit on something and go, like ride a bike","s"],["saw","the past of see","s"],["say","to speak words","s"],["she","a word for a girl or woman","s"],["so","very, like so happy","s"],["soon","in a short time","s"],["that","the one over there","s"],["there","in that place","s"],["they","some people or things","s"],["this","the one here","s"],["too","also","s"],["under","below something","s"],["want","to wish to have something","s"],["was","the past of is","s"],["well","in a good way","s"],["went","the past of go","s"],["what","a word for asking about a thing","s"],["white","the color of snow","s"],["who","a word for asking about a person","s"],["will","a word that means it is going to happen","s"],["with","together, along with","s"],["yes","the opposite of no","s"]]},{"id":"g1","name":"1st","wl":[3,5],"words":[["after","later than something","s"],["again","one more time","s"],["an","like a, used before words that start with a vowel sound, like an apple","s"],["any","one or some, it does not matter which","s"],["as","in the same way, like as fast as a car","s"],["ask","to say a question","s"],["by","next to, like by the door","s"],["could","was able to","s"],["every","each one","s"],["fly","to move through the air with wings","s"],["from","tells where something started, like a note from Grandma","s"],["give","to hand something to someone","s"],["going","moving to a place","s"],["had","the past of have","s"],["has","owns or holds something","s"],["her","belonging to a girl or woman","s"],["him","a word for a boy or man","s"],["his","belonging to a boy or man","s"],["how","a word for asking the way something happens","s"],["just","only, or a moment ago","s"],["know","to understand or be sure of something","s"],["let","to allow","s"],["live","to be alive, or to have your home somewhere","s"],["may","might, or is allowed to","s"],["of","tells what something is part of, like a cup of milk","s"],["old","not new, or not young","s"],["once","one time","s"],["open","not closed","s"],["over","above something","s"],["put","to place something somewhere","s"],["round","shaped like a circle","s"],["some","a few or a little","s"],["stop","to quit moving or doing something","s"],["take","to grab something and carry it","s"],["thank","to tell someone you are glad for what they did","s"],["them","a word for some people or things","s"],["then","next, after that","s"],["think","to use your mind","s"],["walk","to move by taking steps","s"],["were","the past of are","s"],["when","a word for asking about time","s"]]},{"id":"g2","name":"2nd","wl":[4,5],"words":[["always","every time","s"],["around","on every side, or in a circle","s"],["because","tells why, like I smiled because I won","s"],["been","a form of be, like I have been there","s"],["before","earlier than something","s"],["best","better than all the others","s"],["both","the two together","s"],["buy","to pay money for something","s"],["call","to shout to someone, or phone them","s"],["cold","not warm","s"],["does","a form of do, like she does her work","s"],["fast","quick","s"],["first","number one in order","s"],["five","the number 5","s"],["found","the past of find","s"],["gave","the past of give","s"],["goes","moves to a place, like he goes home","s"],["green","the color of grass","s"],["its","belonging to it","s"],["made","the past of make","s"],["many","a lot","s"],["off","not on","s"],["or","a word that shows a choice, like cats or dogs","s"],["pull","to move something toward you","s"],["read","to look at words and understand them","s"],["right","correct, or the opposite of left","s"],["sing","to make music with your voice","s"],["sit","to rest on a seat","s"],["sleep","to rest with your eyes closed","s"],["tell","to say something to someone","s"],["their","belonging to them","s"],["these","the ones here","s"],["those","the ones over there","s"],["upon","on","s"],["us","a word for you and me together","s"],["use","to do something with a tool or thing","s"],["very","really","s"],["wash","to clean with water","s"],["which","a word for asking about a choice","s"],["why","a word for asking the reason","s"],["wish","to want something to happen","s"],["work","a job, or to do a job","s"],["would","a word for something you might do","s"],["write","to put words on paper","s"],["your","belonging to you","s"]]},{"id":"g3","name":"3rd","wl":[5,6],"words":[["about","on the subject of, or nearly","s"],["better","more good","s"],["bring","to carry something here","s"],["carry","to hold something and move it","s"],["clean","not dirty","s"],["cut","to split with something sharp","s"],["done","finished","s"],["draw","to make a picture with a pencil or crayon","s"],["drink","to swallow a liquid","s"],["eight","the number 8","s"],["fall","to drop down, or the season after summer","s"],["far","a long way away","s"],["full","holding as much as it can","s"],["got","the past of get","s"],["grow","to get bigger","s"],["hold","to keep something in your hands","s"],["hot","very warm","s"],["hurt","to cause pain","s"],["if","in case, or only when","s"],["keep","to have something and not give it away","s"],["kind","nice to others, or a type of thing","s"],["laugh","the sound you make when something is funny","s"],["light","what lets us see, or not heavy","s"],["long","not short","s"],["much","a lot","s"],["myself","me, and only me","s"],["never","not ever","s"],["only","just one, no more","s"],["own","to have something that is yours","s"],["pick","to choose","s"],["seven","the number 7","s"],["shall","will","s"],["show","to let someone see something","s"],["six","the number 6","s"],["small","little","s"],["start","to begin","s"],["ten","the number 10","s"],["today","this day","s"],["together","with each other","s"],["try","to make an effort","s"],["warm","a little hot","s"],["brave","not afraid to face danger","v"],["brief","short, not taking much time","v"],["chart","a picture that shows information","M"],["claim","to say something is true","L"],["equal","the same in amount or size","M"],["event","something that happens","v"],["habit","something you do often without thinking","v"],["label","a tag that names something","v"],["local","near where you live","H"],["model","a small copy of something","S"],["moist","a little bit wet","S"],["plain","simple, with nothing extra","H"],["solid","firm and keeps its shape","S"],["solve","to find the answer","M"],["steep","rising or falling sharply","v"],["swift","very fast","v"],["whole","all of something","M"],["share","to give part of something to others","v"],["focus","to pay close attention","v"],["alert","watching carefully and ready to act","v"],["fraction","a part of a whole, like one half","M"],["divide","to split into equal groups","M"],["product","the answer when you multiply","M"],["area","the amount of space inside a flat shape","M"],["planet","a large, round object that travels around a star","S"],["weather","what the air outside is like, such as rainy or sunny","S"],["magnet","an object that pulls iron and steel toward it","S"],["fossil","the remains or print of a plant or animal from long ago, kept in rock","S"],["habitat","the natural home of a plant or animal","S"],["compass","a tool that shows north, south, east, and west","H"],["citizen","a person who belongs to a country or community","H"],["vote","to make a choice in an election","H"],["noun","a word that names a person, place, or thing","L"],["verb","a word that shows action, like run or jump","L"],["plot","the events that happen in a story","L"],["setting","where and when a story happens","L"],["rhyme","words that end with the same sound, like cat and hat","L"]]},{"id":"g4","name":"4th","wl":[5,6],"words":[["adapt","to change to fit a new place or situation","S"],["cause","what makes something happen","L"],["cycle","events that repeat in the same order","S"],["honor","great respect","v"],["orbit","the path one object travels around another in space","S"],["prove","to show that something is true","M"],["react","to act in response to something","S"],["trait","a quality that makes someone who they are","S"],["value","how much something is worth","M"],["vivid","bright and clear","L"],["fable","a short story that teaches a lesson","L"],["theme","the main message of a story","L"],["force","a push or a pull","S"],["solar","having to do with the sun","S"],["lunar","having to do with the moon","S"],["graph","a drawing that shows numbers or data","M"],["cliff","a steep wall of rock","H"],["delta","land formed where a river meets the sea","H"],["coast","land next to the sea","H"],["state","a part of a country with its own government","H"],["decimal","a number with a dot that shows parts of ten, like 0.5","M"],["angle","the space between two lines that meet at a point","M"],["multiple","the answer when you multiply a number by a whole number","M"],["erosion","the wearing away of land by wind, water, or ice","S"],["energy","the power to do work or cause change","S"],["circuit","a path that electricity flows around","S"],["mineral","a natural solid found in rocks and the ground","S"],["colony","a place settled and ruled by a faraway country","H"],["explore","to travel somewhere to learn about it","H"],["border","a line that divides two places","H"],["prefix","letters added to the start of a word that change its meaning","L"],["suffix","letters added to the end of a word that change its meaning","L"],["narrator","the person who tells a story","L"],["summary","a short telling of the main ideas","L"]]},{"id":"g5","name":"5th","wl":[5,6],"words":[["logic","clear, careful thinking","v"],["unite","to join together","H"],["rural","in the country, not a city","H"],["urban","in or about a city","H"],["ratio","a comparison of two amounts","M"],["quote","the exact words someone said","L"],["prose","ordinary writing, not poetry","L"],["verse","lines of poetry","L"],["trade","to exchange one thing for another","H"],["vapor","a liquid turned into a gas","S"],["drama","a play performed by actors","L"],["liter","a metric unit for measuring liquid","M"],["meter","a metric unit for measuring length","M"],["input","what goes into something","v"],["adopt","to take as your own","v"],["humid","warm and damp air","S"],["query","a question","v"],["colon","the punctuation mark that looks like two dots","L"],["boast","to brag","v"],["grasp","to hold tightly, or to understand","v"],["exponent","a small raised number that tells how many times to multiply a number by itself","M"],["equation","a math sentence with an equal sign","M"],["acute","an angle smaller than a right angle","M"],["atom","a tiny building block of all matter","S"],["matter","anything that takes up space and has mass","S"],["mixture","two or more things mixed together but not chemically joined","S"],["gravity","the force that pulls objects toward each other","S"],["ecosystem","all the living and nonliving things in an area and how they work together","S"],["colonist","a person who lives in a colony","H"],["revolt","to fight against a ruler or government","H"],["freedom","the power to act, speak, or think as you choose","H"],["metaphor","a comparison that says one thing is another, like the snow was a blanket","L"],["conflict","the main problem in a story","L"],["infer","to figure something out from clues and what you already know","L"]]},{"id":"g6","name":"6th","wl":[6,7],"words":[["adjust","to change a little to make it fit or work","v"],["define","to tell exactly what something means","v"],["detail","a small piece of information","L"],["effect","a result of a cause","L"],["expand","to grow larger","v"],["factor","something that helps cause a result","M"],["income","money you earn","H"],["method","a way of doing something","v"],["region","an area of land","H"],["revise","to change writing to make it better","L"],["source","where information comes from","L"],["symbol","something that stands for something else","L"],["select","to choose","v"],["reason","why something happens","v"],["origin","where something began","v"],["design","a plan for how something will look or work","v"],["signal","a sign or message","v"],["rhythm","a pattern of beats","L"],["accent","a way of saying words that shows where someone is from","L"],["survey","a set of questions asked to many people","M"],["variable","a letter that stands for an unknown number","M"],["percent","a part out of 100","M"],["median","the middle number in a list put in order","M"],["climate","the usual weather of a place over many years","S"],["organism","a living thing","S"],["density","how much mass is packed into a space","S"],["ancient","very old, from long ago","H"],["culture","the way of life of a group of people","H"],["economy","the way a place makes, buys, and sells goods and services","H"],["evidence","facts or details that support an idea","L"],["argument","a claim supported by reasons and evidence","L"],["narrative","a story","L"]]},{"id":"g7","name":"7th","wl":[6,7],"words":[["debate","a discussion where people give reasons for different sides","H"],["evolve","to change slowly over time","S"],["impact","a strong effect","v"],["intent","what you plan or mean to do","v"],["motive","the reason someone does something","L"],["theory","an idea that explains how something works","S"],["verify","to check that something is true","v"],["policy","a rule or plan a group follows","H"],["status","position or condition","v"],["resist","to fight against","v"],["biased","favoring one side unfairly","L"],["mutate","to change in genes","S"],["tissue","a group of cells that work together","S"],["decade","ten years","H"],["empire","many lands ruled by one leader","H"],["export","to sell goods to another country","H"],["import","to bring in goods from another country","H"],["clause","part of a sentence with a subject and a verb","L"],["simile","a comparison that uses like or as","L"],["formal","proper and serious","L"],["rational","a number that can be written as a fraction","M"],["proportion","a statement that two ratios are equal","M"],["probability","how likely it is that something will happen","M"],["gene","a part of DNA that passes traits from parents to children","S"],["molecule","two or more atoms joined together","S"],["migrate","to move from one place to another, often with the seasons","S"],["feudal","a system where people got land in return for loyalty and work","H"],["republic","a government where people elect leaders to represent them","H"],["dialogue","the words characters say to each other","L"],["persuade","to convince someone to believe or do something","L"],["connotation","the feeling a word gives beyond its dictionary meaning","L"]]},{"id":"g8","name":"8th","wl":[6,7],"words":[["ironic","the opposite of what you would expect","L"],["stanza","a group of lines in a poem","L"],["satire","humor that pokes fun at people or ideas to criticize them","L"],["thesis","the main claim of an essay","L"],["reform","a change to make something better","H"],["treaty","an agreement between nations","H"],["tariff","a tax on goods brought in from another country","H"],["linear","in a straight line","M"],["enzyme","a protein that speeds up reactions in living things","S"],["volume","the amount of space something takes up","M"],["refute","to prove something is wrong","L"],["mosaic","a picture made of many small pieces","v"],["patent","the right to own an invention","H"],["sphere","a round 3D shape like a ball","M"],["vertex","a corner point where lines meet","M"],["sector","one part of an economy or area","H"],["allege","to claim something without proof","v"],["neuron","a nerve cell","S"],["deduce","to figure out by reasoning","v"],["parody","a funny imitation","L"],["function","a rule that gives exactly one output for each input","M"],["slope","how steep a line is","M"],["irrational","a number that cannot be written as a fraction, like pi","M"],["velocity","speed in a certain direction","S"],["element","a pure substance made of only one kind of atom","S"],["amendment","a change or addition to a law or constitution","H"],["secede","to formally leave a group or nation","H"],["industry","businesses that make goods, often in factories","H"],["allusion","a short reference to a famous person, place, story, or event","L"],["foreshadow","to give hints about what will happen later in a story","L"],["objective","based on facts, not feelings","L"]]},{"id":"g9","name":"9th","wl":[7,8],"words":[["analyze","to study the parts closely to understand the whole","v"],["concept","a general idea","v"],["context","the words or situation around something that explain its meaning","L"],["evident","easy to see or understand","v"],["opinion","what someone believes or feels","L"],["passage","a short section of writing","L"],["predict","to say what you think will happen","S"],["process","a series of steps","S"],["quality","how good something is","v"],["require","to need","v"],["respond","to answer or react","v"],["segment","one part of something","M"],["similar","almost the same","v"],["outcome","the result","v"],["express","to show a thought or feeling","v"],["achieve","to reach a goal","v"],["compare","to look at how things are alike and different","v"],["observe","to watch carefully","S"],["purpose","the reason something is done","L"],["primary","first or most important","v"],["polynomial","an expression with one or more terms, like 3x + 2","M"],["quadratic","an equation where the highest power of the variable is 2","M"],["biome","a large area with its own climate, plants, and animals","S"],["catalyst","something that speeds up a chemical change without being used up","S"],["democracy","government by the people","H"],["civics","the study of the rights and duties of citizens","H"],["rhetoric","the art of using language to persuade","L"],["protagonist","the main character in a story","L"],["symbolism","using objects or images to stand for bigger ideas","L"]]},{"id":"g10","name":"10th","wl":[7,8],"words":[["justify","to give good reasons for something","L"],["sustain","to keep something going","v"],["ethical","right and fair","v"],["dynamic","always changing and active","v"],["inquiry","a question or investigation","v"],["insight","a deep understanding","v"],["logical","making sense, following reason","v"],["perform","to carry out or present","v"],["revenue","money a business or government takes in","H"],["dialect","a form of a language used in one place or group","L"],["imagery","words that create pictures in the mind","L"],["mitosis","the way a cell divides into two cells","S"],["isotope","a form of an element with a different number of neutrons","S"],["monarch","a king or queen","H"],["deficit","a shortfall, when there is less than needed","H"],["subsidy","money a government gives to support something","H"],["protest","to speak out against something","H"],["abolish","to end something officially","H"],["anatomy","the study of the body and its parts","S"],["synonym","a word that means the same as another word","L"],["theorem","a math statement that has been proven true","M"],["congruent","having the same shape and size","M"],["genome","all the genetic material of a living thing","S"],["allele","one of the different forms of a gene","S"],["reaction","a change that turns substances into new substances","S"],["revolution","a big change, such as overthrowing a government","H"],["nationalism","strong pride in and loyalty to one's nation","H"],["allegory","a story with a hidden moral or political meaning","L"],["soliloquy","a speech where a character speaks their thoughts aloud, alone on stage","L"]]},{"id":"g11","name":"11th","wl":[7,8],"words":[["nuanced","showing small, careful differences","L"],["cynical","believing people act only for themselves","v"],["paradox","a statement that seems to contradict itself but may be true","L"],["oratory","the skill of public speaking","L"],["mandate","an official order","H"],["federal","having to do with the national government","H"],["tyranny","cruel and unfair rule","H"],["liberty","freedom","H"],["verdict","the decision in a trial","H"],["statute","a written law","H"],["premise","an idea an argument is built on","L"],["fallacy","a mistake in reasoning","L"],["thermal","having to do with heat","S"],["kinetic","having to do with motion","S"],["entropy","the amount of disorder in a system","S"],["integer","a whole number","M"],["tangent","a line that touches a curve at one point","M"],["diction","a writer's choice of words","L"],["cadence","the rhythm of speech","L"],["empathy","understanding how someone else feels","v"],["logarithm","the power a number must be raised to in order to get another number","M"],["momentum","mass times velocity; how hard it is to stop a moving object","S"],["electron","a tiny particle with a negative charge that moves around an atom's center","S"],["suffrage","the right to vote","H"],["judicial","having to do with courts and judges","H"],["ambiguous","having more than one possible meaning","L"]]},{"id":"g12","name":"12th","wl":[7,8],"words":[["tenuous","weak or thin","v"],["zealous","very eager and passionate","v"],["verbose","using too many words","v"],["concise","short and clear","v"],["insular","cut off from new ideas","v"],["exploit","to use unfairly for your own gain","v"],["implore","to beg strongly","v"],["refrain","to stop yourself from doing something","v"],["adamant","refusing to change your mind","v"],["archaic","very old and no longer used","L"],["brevity","shortness","v"],["cordial","warm and friendly","v"],["deplete","to use up","v"],["emulate","to copy someone you admire","v"],["impasse","a point where no progress can be made","v"],["lenient","not strict","v"],["mundane","ordinary and dull","v"],["obscure","not well known","v"],["tedious","long and boring","v"],["complex","made of many connected parts","v"],["derivative","in calculus, the rate at which a function is changing","M"],["inflation","a general rise in prices over time","H"],["fiscal","having to do with government money and taxes","H"],["sovereign","having supreme power or full independence","H"],["pragmatic","practical; focused on what actually works","v"],["eloquent","speaking or writing in a clear, powerful way","L"],["meticulous","very careful about every detail","v"],["candid","honest and direct","v"]]}];
 const $=i=>document.getElementById(i);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEY='zuni-wp-';
 const dayNum=d=>{d=d||new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const MAX=6;
-let custom=null,level=store.get(KEY+'level')||'k',st=null,allow=null;
-/* grade lock for ZUNI widgets: #k2, #g35, #g68, #g912, single grades like #g4, or mixes like #g35-g68. A locked link hides the teacher tab. */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FP='<span class="fp" aria-hidden="true"></span>';
+let custom=null,level=store.get(KEY+'level')||'k',st=null,allow=null,game=store.get(KEY+'game')||'word';
+
+/* side trails of frog prints */
+document.querySelectorAll('.trail').forEach((t,ti)=>{let h='';for(let i=0;i<14;i++){const left=(i%2?30:4)+(ti?4:0),rot=(ti?-1:1)*(i%2?14:-14);h+='<i style="top:'+(40+i*68)+'px;left:'+left+'px;transform:rotate('+rot+'deg)"></i>'}t.innerHTML=h});
+
+/* grade lock for ZUNI widgets: ?grades=k-g1, ?grades=g2-g35, #g68-g912 … A locked link hides the teacher link. ?game=search or cross opens that game. */
 const GROUPS={k2:['k','g1','g2'],g35:['g3','g4','g5'],g68:['g6','g7','g8'],g912:['g9','g10','g11','g12']};
 const lock=h=>{if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h))return null;const ids=h.split('-').flatMap(x=>GROUPS[x]||(LV.some(l=>l.id===x)?[x]:[]));return ids.length?ids:null};
 const levels=()=>allow?LV.filter(l=>allow.includes(l.id)):LV;
+const curL=()=>{if(!levels().some(l=>l.id===level))level=levels()[0].id;return LV.find(l=>l.id===level)};
+const gIdx=()=>LV.findIndex(l=>l.id===level);
 
-/* teacher lists live in the hash as hex: #v1-<hex> (letters, digits and hyphens only) */
+/* teacher lists live in the hash as hex: #v1-<hex> */
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));return 'v1-'+[...b].map((x,i)=>((x^(37+i%11))&255).toString(16).padStart(2,'0')).join('')};
 const dec=h=>{const m=/^v1-([0-9a-f]+)$/.exec(h);if(!m)return null;const s=m[1],b=new Uint8Array(s.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(s.substr(i*2,2),16)^(37+i%11);try{return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}};
-const parseList=t=>t.split(/\n/).map(l=>{const i=l.indexOf(':');const w=(i<0?l:l.slice(0,i)).trim().toLowerCase().replace(/[^a-z]/g,'');return [w,i<0?'':l.slice(i+1).trim()]}).filter(([w])=>w.length>=3&&w.length<=8);
+const parseList=t=>t.split(/\n/).map(l=>{const i=l.indexOf(':');const w=(i<0?l:l.slice(0,i)).trim().toLowerCase().replace(/[^a-z]/g,'');return [w,i<0?'':l.slice(i+1).trim()]}).filter(([w])=>w.length>=3&&w.length<=10);
 
-function pick(list,sched,start){
-  if(sched==='day'){const n=dayNum()-(start||dayNum());return {i:((n%list.length)+list.length)%list.length,daily:true}}
-  return {i:Math.floor(Math.random()*list.length),daily:false};
+/* seeded random so the puzzle of the day is the same all day */
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function pool(){return custom?custom.w.map(([w,c])=>[w,c]):curL().words.map(([w,c])=>[w,c])}
+const listName=()=>custom?(custom.t||'Teacher word list'):curL().name+' grade';
+
+/* ---------- shared ---------- */
+function logWord(w,c,ok,g,mode){const log=store.get(KEY+'words')||[];log.push({w,c:c||'',l:custom?'c':level,ok,g,d:dayNum(),m:mode});store.set(KEY+'words',log.slice(-800))}
+function drawLevels(){
+  $('levels').innerHTML=custom?'<span class="lv" aria-pressed="true">'+esc(custom.t||'Teacher word list')+'</span>':levels().length<2?'':'<span class="gl">Grade</span>'+levels().map(l=>'<button class="lv" data-l="'+l.id+'" aria-pressed="'+(l.id===level)+'">'+l.name+'</button>').join('');
+}
+function setGame(g){
+  game=g;store.set(KEY+'game',g);
+  document.querySelectorAll('.games button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+  $('gWord').hidden=g!=='word';$('gSearch').hidden=g!=='search';$('gCross').hidden=g!=='cross';
+  drawLevels();
+  if(g==='word')newGame(false);else if(g==='search')newSearch(false);else newCross(false);
+}
+const cheers=['Amazing!','Super!','Great job!','Nice work!','You got it!','Phew!'];
+const prints=n=>'<div class="fps" aria-hidden="true">'+FP.repeat(n)+'</div>';
+
+/* ---------- Curious Word ---------- */
+function wordList(){
+  if(custom)return custom.w;const L=curL();const f=L.words.filter(([w])=>w.length>=L.wl[0]&&w.length<=L.wl[1]);return f.map(([w,c])=>[w,c]);
 }
 function newGame(again){
-  let list,name,sched,start,hint,id;
-  if(custom){list=custom.w;name=custom.t||'Teacher word list';sched=custom.s;start=custom.d;hint=custom.h;id='c'}
-  else{if(!levels().some(l=>l.id===level))level=levels()[0].id;const L=LV.find(l=>l.id===level);list=L.words;name=L.name+' · '+L.len+' letters';sched=again?'any':'day';start=0;hint=false;id=L.id}
-  let p=pick(list,again?'any':sched,start);
-  if(again&&p.daily===false&&list.length>1&&st&&st.word===list[p.i][0])p.i=(p.i+1)%list.length;
-  const [word,clue]=list[p.i];
-  st={id,word,clue,hint,name,daily:p.daily,day:dayNum(),rows:[],cur:'',over:false,won:false,hints:[]};
-  if(p.daily){const saved=store.get(KEY+'g-'+id+'-'+word);if(saved&&saved.day===st.day)st=saved}
+  let list=wordList(),name,sched,start,hint,id;
+  if(custom){name=custom.t||'Teacher word list';sched=custom.s;start=custom.d;hint=custom.h;id='c'}
+  else{name=curL().name;sched='day';start=0;hint=false;id=level}
+  let i,daily;
+  if(!again&&sched==='day'){const n=dayNum()-(start||0);i=custom?((n%list.length)+list.length)%list.length:Math.floor(rng(hash(id)+n)()*list.length);daily=true}
+  else{i=Math.floor(Math.random()*list.length);daily=false;if(st&&list.length>1&&st.word===list[i][0])i=(i+1)%list.length}
+  const [word,clue]=list[i];
+  st={id,word,clue,hint,name,daily,day:dayNum(),rows:[],cur:'',over:false,won:false,hints:[]};
+  if(daily){const saved=store.get(KEY+'g-'+id+'-'+word);if(saved&&saved.day===st.day)st=saved}
   st.hints=st.hints||[];
   draw();
 }
-function save(){if(st.daily)store.set(KEY+'g-'+st.id+'-'+st.word,st);window.claude?.hot?.snapshot?.(()=>({st,custom,level}))}
-
+function save(){if(st.daily)store.set(KEY+'g-'+st.id+'-'+st.word,st);window.claude?.hot?.snapshot?.(()=>({custom,level,game}))}
 function score(g,w){const r=Array(g.length).fill('miss'),left={};for(let i=0;i<w.length;i++){if(g[i]===w[i])r[i]='hit';else left[w[i]]=(left[w[i]]||0)+1}for(let i=0;i<g.length;i++)if(r[i]!=='hit'&&left[g[i]]){r[i]='near';left[g[i]]--}return r}
-
 function draw(){
-  $('levels').innerHTML=custom?'<span class="lv" aria-pressed="true">'+esc(custom.t||'Teacher word list')+'</span>':levels().length<2?'':'<span class="gl">Grade</span>'+levels().map(l=>'<button class="lv" data-l="'+l.id+'" aria-pressed="'+(l.id===level)+'">'+l.name+'</button>').join('');
-  $('tag').textContent=(st.daily?'Word of the day · ':'Practice word · ')+st.word.length+' letters'+(st.hint&&st.clue?' · Clue: '+st.clue:'');
+  $('tag').textContent='Guess the word in 6 tries · '+(st.daily?'Word of the day':'Practice word')+' · '+st.word.length+' letters'+(st.hint&&st.clue?' · Clue: '+st.clue:'');
   const n=st.word.length;
   $('board').innerHTML=Array.from({length:MAX},(_,r)=>{const g=st.rows[r]||(r===st.rows.length&&!st.over?st.cur:''),sc=st.rows[r]?score(st.rows[r],st.word):[];return '<div class="row" id="r'+r+'">'+Array.from({length:n},(_,c)=>'<div class="tile '+(sc[c]||(g[c]?'f':''))+'">'+(g[c]||'')+'</div>').join('')+'</div>'}).join('');
   const best={};st.rows.forEach(g=>score(g,st.word).forEach((s,i)=>{const c=g[i],o=best[c];if(s==='hit'||(s==='near'&&o!=='hit')||!o)best[c]=s}));
@@ -208,10 +296,9 @@ function draw(){
   $('bHint').disabled=st.over||st.hints.length>=maxHints();
   $('bEnter').disabled=st.over;$('bBack').disabled=st.over;
   const d=$('done');
-  if(st.over){d.style.display='block';d.innerHTML='<h2>'+(st.won?['Amazing!','Super!','Great job!','Nice work!','You got it!','Phew!'][st.rows.length-1]:'Good try!')+'</h2><p>The word was</p><div class="w">'+esc(st.word)+'</div>'+(st.clue?'<p><b>Meaning:</b> '+esc(st.clue)+'</p>':'')+(st.daily?'<p class="note">Come back tomorrow for a new word.</p>':'')+'<button class="go" id="again">Play a practice word</button> <button class="sec" id="seeStats">My stats</button>'}
+  if(st.over){d.style.display='block';d.innerHTML=(st.won?prints(3):'')+'<h2>'+(st.won?cheers[st.rows.length-1]:'Good try!')+'</h2><p>The word was</p><div class="w">'+esc(st.word)+'</div>'+(st.clue?'<p><b>Meaning:</b> '+esc(st.clue)+'</p>':'')+(st.daily?'<p class="note">Come back tomorrow for a new word.</p>':'')+'<button class="go" data-a="again">Play a practice word</button> <button class="go" data-a="stats">My stats &amp; words</button>'}
   else d.style.display='none';
 }
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function say(t){$('msg').textContent=t;clearTimeout(say.t);if(t)say.t=setTimeout(()=>$('msg').textContent='',2200)}
 function key(k){
   if(st.over)return;const n=st.word.length;
@@ -239,53 +326,233 @@ function hint(){
   }
   save();draw();
 }
-function statKey(){return KEY+'st-'+(custom?'c':st.id)}
+function statKey(){return KEY+'st-'+(custom?'c':level)}
 function record(){
   const s=Object.assign({p:0,w:0,streak:0,best:0,dist:[0,0,0,0,0,0],last:null,h:0},store.get(statKey())||{});
   s.p++;if(st.hints.length)s.h++;
   if(st.won){s.w++;s.dist[st.rows.length-1]++}
   if(st.daily){if(st.won){s.streak=s.last===st.day-1?s.streak+1:1;s.last=st.day;s.best=Math.max(s.best,s.streak)}else{s.streak=0;s.last=st.day}}
   store.set(statKey(),s);
-  const log=store.get(KEY+'words')||[];
-  log.push({w:st.word,c:st.clue||'',l:custom?'c':st.id,ok:st.won,g:st.rows.length,d:st.day});
-  store.set(KEY+'words',log.slice(-600));
+  logWord(st.word,st.clue,st.won,st.rows.length,'word');
 }
-function wordList(){
-  const lid=custom?'c':st.id,log=(store.get(KEY+'words')||[]).filter(x=>x.l===lid).reverse();
-  if(!log.length)return '<h3 class="wlh">My words</h3><p class="note">Words you play will show up here.</p>';
+
+/* ---------- Curious Search ---------- */
+let ss=null,sel=null;
+function searchCfg(){const g=custom?5:gIdx();if(g<=1)return{n:6,count:5,dirs:[[0,1],[1,0]],min:2,max:6};if(g<=3)return{n:8,count:6,dirs:[[0,1],[1,0]],min:3,max:8};if(g<=5)return{n:10,count:7,dirs:[[0,1],[1,0],[1,1]],min:3,max:10};return{n:12,count:8,dirs:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],min:4,max:12}}
+function buildSearch(seed){
+  const cfg=searchCfg(),r=rng(seed);let words=pool().filter(([w])=>w.length>=cfg.min&&w.length<=cfg.max);
+  words=shuffle(words,r);
+  for(let tries=0;tries<30;tries++){
+    const grid=Array.from({length:cfg.n},()=>Array(cfg.n).fill('')),placed=[];
+    for(const [w,c] of words){
+      if(placed.length>=cfg.count)break;
+      let ok=false;
+      for(let a=0;a<120&&!ok;a++){
+        const [dr,dc]=cfg.dirs[Math.floor(r()*cfg.dirs.length)],L=w.length;
+        const r0=Math.floor(r()*cfg.n),c0=Math.floor(r()*cfg.n),r1=r0+dr*(L-1),c1=c0+dc*(L-1);
+        if(r1<0||r1>=cfg.n||c1<0||c1>=cfg.n)continue;
+        let fit=true;for(let i=0;i<L;i++){const x=grid[r0+dr*i][c0+dc*i];if(x&&x!==w[i]){fit=false;break}}
+        if(!fit)continue;
+        for(let i=0;i<L;i++)grid[r0+dr*i][c0+dc*i]=w[i];
+        placed.push({w,c,cells:Array.from({length:L},(_,i)=>[r0+dr*i,c0+dc*i]),f:false});ok=true;
+      }
+    }
+    if(placed.length>=Math.min(cfg.count,3)||tries===29){
+      const letters=placed.map(p=>p.w).join('')||'abcdefghijklmnopqrstuvwxyz';
+      for(let i=0;i<cfg.n;i++)for(let j=0;j<cfg.n;j++)if(!grid[i][j])grid[i][j]=letters[Math.floor(r()*letters.length)];
+      return{n:cfg.n,grid,words:placed,found:0,hints:0};
+    }
+  }
+}
+function newSearch(again){
+  const id=custom?'c':level,dayKey=KEY+'s-'+id;
+  if(!again){const sv=store.get(dayKey);if(sv&&sv.day===dayNum()&&sv.sig===sig()){ss=sv.ss;drawSearch();return}}
+  ss=buildSearch(again?Math.floor(Math.random()*1e9):hash('s'+id+sig())+dayNum());ss.daily=!again;sel=null;saveSearch();drawSearch();
+}
+const sig=()=>custom?String(hash(JSON.stringify(custom.w))):'z';
+function saveSearch(){if(ss.daily)store.set(KEY+'s-'+(custom?'c':level),{day:dayNum(),sig:sig(),ss})}
+function drawSearch(){
+  const n=ss.n,fs=n<=6?'min(7vw,30px)':n<=8?'min(5.6vw,26px)':n<=10?'min(4.6vw,22px)':'min(3.9vw,19px)';
+  $('stag').textContent='Find the hidden words · '+(ss.daily?'Puzzle of the day':'Practice puzzle')+' · '+ss.words.filter(w=>w.f).length+' of '+ss.words.length+' found';
+  $('slist').innerHTML=ss.words.map(w=>'<li class="'+(w.f?'got':'')+'">'+(w.f?FP:'')+esc(w.w)+'</li>').join('');
+  const mark={};ss.words.forEach((w,k)=>{if(w.f)w.cells.forEach(([a,b])=>mark[a+','+b]='f'+(k%2))});
+  const g=$('sgrid');g.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';g.style.setProperty('--gw',(n*46)+'px');g.style.setProperty('--fs',fs);
+  g.innerHTML=ss.grid.map((row,i)=>row.map((ch,j)=>'<div class="sc '+(mark[i+','+j]||'')+'" data-r="'+i+'" data-c="'+j+'" role="gridcell">'+ch+'</div>').join('')).join('');
+  $('sHintB').disabled=ss.found>=ss.words.length;
+  const d=$('sdone');
+  if(ss.found>=ss.words.length){d.style.display='block';d.innerHTML=prints(3)+'<h2>You found them all!</h2><p>'+ss.words.map(w=>'<b>'+esc(w.w)+'</b>').join(' · ')+'</p><button class="go" data-a="snew">New puzzle</button> <button class="go" data-a="stats">My stats &amp; words</button>'}else d.style.display='none';
+}
+function lineCells(a,b){const dr=Math.sign(b[0]-a[0]),dc=Math.sign(b[1]-a[1]),lr=Math.abs(b[0]-a[0]),lc=Math.abs(b[1]-a[1]);if(lr&&lc&&lr!==lc)return null;const L=Math.max(lr,lc)+1;return Array.from({length:L},(_,i)=>[a[0]+dr*i,a[1]+dc*i])}
+function paintSel(cells){document.querySelectorAll('#sgrid .sc.sel').forEach(e=>e.classList.remove('sel'));(cells||[]).forEach(([a,b])=>$('sgrid').children[a*ss.n+b]?.classList.add('sel'))}
+function trySel(cells){
+  if(!cells||cells.length<2)return false;const s=cells.map(([a,b])=>ss.grid[a][b]).join(''),rev=[...s].reverse().join('');
+  const hit=ss.words.find(w=>!w.f&&(w.w===s||w.w===rev)&&(w.cells.every(([a,b],i)=>(cells[i][0]===a&&cells[i][1]===b))||w.cells.every(([a,b],i)=>(cells[cells.length-1-i][0]===a&&cells[cells.length-1-i][1]===b))))||ss.words.find(w=>!w.f&&(w.w===s||w.w===rev));
+  if(!hit)return false;
+  hit.f=true;hit.cells=cells;ss.found++;$('smeaning').innerHTML=FP+' <b>'+esc(hit.w)+'</b>'+(hit.c?': '+esc(hit.c):'');
+  logWord(hit.w,hit.c,true,0,'search');saveSearch();drawSearch();return true;
+}
+(()=>{
+  const g=$('sgrid');let down=null,moved=false;
+  const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.sc');return el?[+el.dataset.r,+el.dataset.c]:null};
+  g.addEventListener('pointerdown',e=>{const c=cellAt(e);if(!c)return;e.preventDefault();down=c;moved=false;paintSel([c])});
+  g.addEventListener('pointermove',e=>{if(!down)return;const c=cellAt(e);if(!c)return;if(c[0]!==down[0]||c[1]!==down[1])moved=true;paintSel(lineCells(down,c)||[down])});
+  addEventListener('pointerup',e=>{if(!down)return;const c=cellAt(e)||down,start=down;down=null;
+    if(moved){paintSel([]);document.querySelectorAll('.sc.start').forEach(x=>x.classList.remove('start'));sel=null;if(!trySel(lineCells(start,c)))$('smeaning').textContent='Not a word on the list. Try again!';return}
+    if(sel&&(sel[0]!==c[0]||sel[1]!==c[1])){const cells=lineCells(sel,c);sel=null;paintSel([]);document.querySelectorAll('.sc.start').forEach(x=>x.classList.remove('start'));if(!trySel(cells))$('smeaning').textContent=cells?'Not a word on the list. Try again!':'Words go in a straight line.';return}
+    sel=sel?null:c;paintSel([]);document.querySelectorAll('.sc.start').forEach(x=>x.classList.remove('start'));if(sel)g.children[c[0]*ss.n+c[1]]?.classList.add('start');
+  });
+})();
+function searchHint(){const w=ss.words.find(x=>!x.f);if(!w)return;ss.hints++;const [a,b]=w.cells[0];const el=$('sgrid').children[a*ss.n+b];el.classList.add('start');$('smeaning').textContent='Look for '+w.w.toUpperCase()+'. It starts at the square with the orange ring.';sel=[a,b]}
+
+/* ---------- Curious Cross ---------- */
+let cs=null,cur=null;
+function crossCount(){const g=custom?5:gIdx();return g<=1?4:g<=3?5:g<=5?6:7}
+function buildCross(seed){
+  const r=rng(seed),want=crossCount();
+  let words=pool().filter(([w])=>w.length>=3&&w.length<=10);
+  let best=null;
+  for(let t=0;t<40;t++){
+    const pick=shuffle(words,r).slice(0,Math.min(words.length,want+5)).sort((a,b)=>b[0].length-a[0].length);
+    const G=new Map(),placed=[];const at=(x,y)=>G.get(x+','+y);
+    const fits=(w,x,y,dx,dy)=>{let cross=0;
+      if(at(x-dx,y-dy)||at(x+dx*w.length,y+dy*w.length))return -1;
+      for(let i=0;i<w.length;i++){const cx=x+dx*i,cy=y+dy*i,ch=at(cx,cy);
+        if(ch){if(ch!==w[i])return -1;cross++}
+        else if(at(cx+dy,cy+dx)||at(cx-dy,cy-dx))return -1;}
+      return cross};
+    const cap=custom?12:gIdx()<=5?10:12;const box=(w,x,y,dx,dy)=>{const xs=placed.flatMap(p=>[p.x,p.x+p.dx*(p.w.length-1)]).concat([x,x+dx*(w.length-1)]),ys=placed.flatMap(p=>[p.y,p.y+p.dy*(p.w.length-1)]).concat([y,y+dy*(w.length-1)]);return Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))+1};
+    const put=(w,c,x,y,dx,dy)=>{for(let i=0;i<w.length;i++)G.set((x+dx*i)+','+(y+dy*i),w[i]);placed.push({w,c,x,y,dx,dy})};
+    put(pick[0][0],pick[0][1],0,0,1,0);
+    for(const [w,c] of pick.slice(1)){
+      if(placed.length>=want)break;if(placed.some(p=>p.w===w))continue;
+      const opts=[];
+      for(const p of placed)for(let i=0;i<p.w.length;i++)for(let j=0;j<w.length;j++){if(p.w[i]!==w[j])continue;const dx=p.dy,dy=p.dx,px=p.x+p.dx*i,py=p.y+p.dy*i,x=px-dx*j,y=py-dy*j;const f=fits(w,x,y,dx,dy);if(f>0&&box(w,x,y,dx,dy)<=cap)opts.push([f,x,y,dx,dy])}
+      if(opts.length){opts.sort((a,b)=>b[0]-a[0]||r()-.5);const o=opts[Math.floor(r()*Math.min(3,opts.length))];put(w,c,o[1],o[2],o[3],o[4])}
+    }
+    if(!best||placed.length>best.length)best=placed.slice();
+    if(placed.length>=want)break;
+  }
+  const xs=best.flatMap(p=>[p.x,p.x+p.dx*(p.w.length-1)]),ys=best.flatMap(p=>[p.y,p.y+p.dy*(p.w.length-1)]);
+  const mx=Math.min(...xs),my=Math.min(...ys),W=Math.max(...xs)-mx+1,H=Math.max(...ys)-my+1;
+  best.forEach(p=>{p.x-=mx;p.y-=my});
+  const starts=[...new Set(best.map(p=>p.y*W+p.x))].sort((a,b)=>a-b);
+  best.forEach(p=>p.num=starts.indexOf(p.y*W+p.x)+1);
+  best.sort((a,b)=>a.num-b.num);
+  return{W,H,words:best.map(p=>({w:p.w,c:p.c,x:p.x,y:p.y,dx:p.dx,dy:p.dy,num:p.num,ok:false})),fill:{},hints:0};
+}
+function newCross(again){
+  const id=custom?'c':level;
+  if(!again){const sv=store.get(KEY+'x-'+id);if(sv&&sv.day===dayNum()&&sv.sig===sig()){cs=sv.cs;cur=null;drawCross();return}}
+  cs=buildCross(again?Math.floor(Math.random()*1e9):hash('x'+id+sig())+dayNum());cs.daily=!again;cur={k:0};saveCross();drawCross();
+}
+function saveCross(){if(cs.daily)store.set(KEY+'x-'+(custom?'c':level),{day:dayNum(),sig:sig(),cs})}
+const cellsOf=w=>Array.from({length:w.w.length},(_,i)=>[w.x+w.dx*i,w.y+w.dy*i]);
+function solution(){const m={};cs.words.forEach(w=>cellsOf(w).forEach(([x,y],i)=>m[x+','+y]=w.w[i]));return m}
+function drawCross(){
+  const sol=solution(),W=cs.W,H=cs.H,fs=W<=7?'min(6vw,26px)':W<=10?'min(4.6vw,22px)':'min(3.6vw,18px)';
+  const nums={};cs.words.forEach(w=>nums[w.x+','+w.y]=w.num);
+  const goodCells=new Set();cs.words.forEach(w=>{if(w.ok)cellsOf(w).forEach(([x,y])=>goodCells.add(x+','+y))});
+  const g=$('cgrid');g.style.gridTemplateColumns='repeat('+W+',minmax(0,1fr))';g.style.setProperty('--gw',(W*48)+'px');g.style.setProperty('--fs',fs);
+  let h='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=x+','+y;if(!sol[k]){h+='<div></div>';continue}
+    h+='<div class="cc'+(goodCells.has(k)?' good':'')+'" data-x="'+x+'" data-y="'+y+'">'+(nums[k]?'<b>'+nums[k]+'</b>':'')+'<input aria-label="Row '+(y+1)+', column '+(x+1)+'" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(cs.fill[k]||'')+'"'+(goodCells.has(k)?' readonly':'')+'></div>'}
+  g.innerHTML=h;
+  const across=cs.words.filter(w=>w.dx),downs=cs.words.filter(w=>w.dy);
+  const li=w=>'<li data-k="'+cs.words.indexOf(w)+'" class="'+(w.ok?'ok ':'')+(cur&&cs.words[cur.k]===w?'cur':'')+'"><span>'+w.num+'.</span>'+esc(w.c||'('+w.w.length+' letters)')+' <small class="note">('+w.w.length+')</small></li>';
+  $('clues').innerHTML=(across.length?'<div><h3>Across</h3><ol>'+across.map(li).join('')+'</ol></div>':'')+(downs.length?'<div><h3>Down</h3><ol>'+downs.map(li).join('')+'</ol></div>':'');
+  const solved=cs.words.every(w=>w.ok);
+  $('ctag').textContent='Fill in the crossword from the clues · '+(cs.daily?'Puzzle of the day':'Practice puzzle')+' · '+cs.words.filter(w=>w.ok).length+' of '+cs.words.length+' solved';
+  $('cHint').disabled=solved;$('cCheck').disabled=solved;
+  hiCur();
+  const d=$('cdone');
+  if(solved){d.style.display='block';d.innerHTML=prints(3)+'<h2>Crossword solved!</h2><p>'+cs.words.map(w=>'<b>'+esc(w.w)+'</b>').join(' · ')+'</p><button class="go" data-a="cnew">New puzzle</button> <button class="go" data-a="stats">My stats &amp; words</button>'}else d.style.display='none';
+}
+function hiCur(){
+  document.querySelectorAll('.cc.on').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('#clues li').forEach(e=>e.classList.toggle('cur',cur&&+e.dataset.k===cur.k));
+  if(!cur)return;cellsOf(cs.words[cur.k]).forEach(([x,y])=>document.querySelector('.cc[data-x="'+x+'"][data-y="'+y+'"]')?.classList.add('on'));
+}
+const cellInput=(x,y)=>document.querySelector('.cc[data-x="'+x+'"][data-y="'+y+'"] input');
+function wordsAt(x,y){return cs.words.map((w,k)=>({w,k,i:cellsOf(w).findIndex(([a,b])=>a===x&&b===y)})).filter(o=>o.i>=0)}
+function focusWord(k,start){cur={k};const w=cs.words[k],cells=cellsOf(w);let i=start??cells.findIndex(([x,y])=>!cs.fill[x+','+y]);if(i<0)i=0;hiCur();cellInput(...cells[i])?.focus()}
+function checkWords(silent){
+  const sol=solution();let newly=0;
+  cs.words.forEach(w=>{if(!w.ok&&cellsOf(w).every(([x,y])=>cs.fill[x+','+y]===sol[x+','+y])){w.ok=true;newly++;logWord(w.w,w.c,true,0,'cross')}});
+  if(!silent){
+    let wrong=0;document.querySelectorAll('.cc').forEach(e=>{const k=e.dataset.x+','+e.dataset.y,v=cs.fill[k];if(v&&v!==sol[k]){e.classList.add('bad');wrong++}});
+    $('cmsg').textContent=wrong?wrong+' letter'+(wrong>1?'s are':' is')+' not right yet. They are marked in red.':newly?'Nice! '+newly+' word'+(newly>1?'s':'')+' solved.':'Keep going!';
+    setTimeout(()=>{document.querySelectorAll('.cc.bad').forEach(e=>e.classList.remove('bad'))},1800);
+  }
+  if(newly){saveCross();const k=cur?.k;drawCross();if(k!=null&&!cs.words[k].ok){focusWord(k)}else{const n=cs.words.findIndex(w=>!w.ok);if(n>=0)cur={k:n},hiCur()}}
+  else saveCross();
+}
+(()=>{
+  const g=$('cgrid');
+  g.addEventListener('pointerdown',e=>{const c=e.target.closest('.cc');if(!c)return;const x=+c.dataset.x,y=+c.dataset.y,ws=wordsAt(x,y);if(!ws.length)return;
+    const same=document.activeElement===c.querySelector('input');let pick=ws.find(o=>cur&&o.k===cur.k);
+    if(same&&ws.length>1)pick=ws.find(o=>!cur||o.k!==cur.k);if(!pick)pick=ws[0];cur={k:pick.k};setTimeout(hiCur)});
+  g.addEventListener('focusin',e=>{const c=e.target.closest('.cc');if(!c)return;const ws=wordsAt(+c.dataset.x,+c.dataset.y);if(!cur||!ws.some(o=>o.k===cur.k)){cur={k:ws[0].k}}hiCur()});
+  g.addEventListener('input',e=>{const c=e.target.closest('.cc');if(!c)return;const x=+c.dataset.x,y=+c.dataset.y,k=x+','+y;
+    const v=(e.target.value.toLowerCase().match(/[a-z]/g)||[]).pop()||'';e.target.value=v;if(v)cs.fill[k]=v;else delete cs.fill[k];
+    if(v&&cur){const cells=cellsOf(cs.words[cur.k]),i=cells.findIndex(([a,b])=>a===x&&b===y);if(i>=0&&i<cells.length-1)cellInput(...cells[i+1])?.focus()}
+    checkWords(true)});
+  g.addEventListener('keydown',e=>{const c=e.target.closest('.cc');if(!c)return;const x=+c.dataset.x,y=+c.dataset.y;
+    if(e.key==='Backspace'&&!e.target.value&&cur){const cells=cellsOf(cs.words[cur.k]),i=cells.findIndex(([a,b])=>a===x&&b===y);if(i>0){e.preventDefault();const p=cellInput(...cells[i-1]);if(p&&!p.readOnly){p.value='';delete cs.fill[cells[i-1].join(',')];saveCross()}p?.focus()}}
+    const mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(mv){e.preventDefault();cellInput(x+mv[0],y+mv[1])?.focus()}
+    if(e.key==='Enter'){e.preventDefault();checkWords(false)}});
+  $('clues').addEventListener('click',e=>{const l=e.target.closest('li[data-k]');if(l&&!cs.words[+l.dataset.k].ok)focusWord(+l.dataset.k)});
+})();
+function crossHint(){
+  const sol=solution();let k=cur&&!cs.words[cur.k].ok?cur.k:cs.words.findIndex(w=>!w.ok);if(k<0)return;
+  const cells=cellsOf(cs.words[k]).filter(([x,y])=>cs.fill[x+','+y]!==sol[x+','+y]);if(!cells.length){checkWords(false);return}
+  const [x,y]=cells[0];cs.fill[x+','+y]=sol[x+','+y];cs.hints++;cur={k};const inp=cellInput(x,y);if(inp)inp.value=sol[x+','+y];
+  $('cmsg').textContent='Letter added: '+sol[x+','+y].toUpperCase();checkWords(true);if(!cs.words[k].ok)focusWord(k);
+}
+
+/* ---------- stats & words ---------- */
+function wordsPanel(){
+  const lid=custom?'c':level,log=(store.get(KEY+'words')||[]).filter(x=>x.l===lid).reverse();
+  if(!log.length)return '<h3>My words</h3><p class="note">Words you play in any game will show up here.</p>';
   const seen=new Set(),u=log.filter(x=>!seen.has(x.w)&&seen.add(x.w));
-  return '<h3 class="wlh">My words <span>('+u.length+')</span></h3><p class="note" style="margin:0 0 6px">Can you read them? Tap a word to see what it means.</p><div class="wl">'+u.slice(0,300).map(x=>'<button class="wc '+(x.ok?'ok':'no')+'" data-c="'+esc(x.c)+'">'+esc(x.w)+'<small>'+(x.ok?'★'+x.g:'try again')+'</small></button>').join('')+'</div><p id="wm" class="note" aria-live="polite"></p>';
+  const lab=x=>x.m==='search'?'found':x.m==='cross'?'crossword':x.ok?'guess '+x.g:'try again';
+  return '<h3>My words <span class="note">('+u.length+')</span></h3><p class="note" style="margin:0 0 6px">Can you read them? Tap a word to see what it means.</p><div class="wl">'+u.slice(0,300).map(x=>'<button class="wc '+(x.ok?'ok':'no')+'" data-c="'+esc(x.c)+'">'+esc(x.w)+'<small>'+lab(x)+'</small></button>').join('')+'</div><p id="wm" class="note" aria-live="polite"></p>';
 }
 function showStats(){
   const s=Object.assign({p:0,w:0,streak:0,best:0,dist:[0,0,0,0,0,0]},store.get(statKey())||{});
-  const mx=Math.max(1,...s.dist),lvl=custom?(custom.t||'Teacher word list'):(LV.find(l=>l.id===st.id)||{}).name;
-  $('stH').textContent='My stats'+(lvl?' · '+(/^[0-9K]/.test(lvl)&&lvl.length<5?(lvl==='K'?'Kindergarten':lvl+' grade'):lvl):'');
-  $('stBody').innerHTML='<div class="nums"><div><b>'+s.p+'</b><span>Played</span></div><div><b>'+(s.p?Math.round(100*s.w/s.p):0)+'%</b><span>Won</span></div><div><b>'+s.streak+'</b><span>Day streak</span></div><div><b>'+s.best+'</b><span>Best streak</span></div></div><p class="note" style="margin:0 0 6px">Guesses it took to win</p><div class="dist">'+s.dist.map((n,i)=>'<div class="dr"><span>'+(i+1)+'</span><i class="'+(st.over&&st.won&&st.rows.length===i+1?'now':'')+'" style="width:'+Math.max(8,Math.round(100*n/mx))+'%">'+n+'</i></div>').join('')+'</div>'+wordList();
+  const mx=Math.max(1,...s.dist),lvl=custom?(custom.t||'Teacher word list'):(curL().id==='k'?'Kindergarten':curL().name+' grade');
+  $('stH').textContent='My stats · '+lvl;
+  $('stBody').innerHTML='<h3 style="margin-top:0">Curious Word</h3><div class="nums"><div><b>'+s.p+'</b><span>Played</span></div><div><b>'+(s.p?Math.round(100*s.w/s.p):0)+'%</b><span>Won</span></div><div><b>'+s.streak+'</b><span>Day streak</span></div><div><b>'+s.best+'</b><span>Best streak</span></div></div><p class="note" style="margin:0 0 6px">Guesses it took to win</p><div class="dist">'+s.dist.map((n,i)=>'<div class="dr"><span>'+(i+1)+'</span><i class="'+(st&&st.over&&st.won&&st.rows.length===i+1&&game==='word'?'now':'')+'" style="width:'+Math.max(8,100*n/mx)+'%">'+n+'</i></div>').join('')+'</div>'+wordsPanel();
   $('stats').hidden=false;$('stClose').focus();
 }
+
+/* ---------- events ---------- */
 $('bHint').onclick=hint;$('bEnter').onclick=()=>key('enter');$('bBack').onclick=()=>key('back');
+$('sHintB').onclick=searchHint;$('sNew').onclick=()=>newSearch(true);
+$('cHint').onclick=crossHint;$('cCheck').onclick=()=>checkWords(false);$('cNew').onclick=()=>newCross(true);
 $('bStats').onclick=showStats;$('stClose').onclick=()=>{$('stats').hidden=true};
 $('stats').addEventListener('click',e=>{if(e.target.id==='stats')$('stats').hidden=true;const b=e.target.closest('.wc');if(b){$('wm').textContent=b.firstChild.textContent+(b.dataset.c?': '+b.dataset.c:'')}});
 $('kb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
-document.addEventListener('keydown',e=>{if(!$('stats').hidden){if(e.key==='Escape')$('stats').hidden=true;return}if($('play').style.display==='none'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='enter'||k==='backspace'||/^[a-z]$/.test(k)){e.preventDefault();key(k==='backspace'?'back':k)}});
-$('levels').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;store.set(KEY+'level',level);newGame(false)});
-$('done').addEventListener('click',e=>{if(e.target.id==='again')newGame(true);if(e.target.id==='seeStats')showStats()});
+document.querySelector('.games').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){show('play');setGame(b.dataset.g)}});
+document.addEventListener('keydown',e=>{if(!$('stats').hidden){if(e.key==='Escape')$('stats').hidden=true;return}if(game!=='word'||$('play').style.display==='none'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='enter'||k==='backspace'||/^[a-z]$/.test(k)){e.preventDefault();key(k==='backspace'?'back':k)}});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;store.set(KEY+'level',level);setGame(game)});
+$('play').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='again')newGame(true);if(a==='snew')newSearch(true);if(a==='cnew')newCross(true);if(a==='stats')showStats()});
 
-function show(t){const p=t==='play';$('play').style.display=p?'block':'none';$('teach').style.display=p?'none':'block';$('tPlay').setAttribute('aria-pressed',p);$('tTeach').setAttribute('aria-pressed',!p)}
-$('tPlay').onclick=()=>show('play');$('tTeach').onclick=()=>show('teach');
-function fromForm(){const w=parseList($('tWords').value);if(!w.length){$('tMsg').textContent='Add at least one word with 3 to 8 letters.';return null}return {t:$('tTitle').value.trim().slice(0,60),w,s:$('sDay').checked?'day':'any',d:dayNum(),h:$('sHint').checked}}
-$('bTry').onclick=()=>{const c=fromForm();if(!c)return;custom=c;store.set(KEY+'custom',c);history.replaceState(null,'','#'+enc(c));$('tMsg').textContent=c.w.length+' words ready.';show('play');newGame(false)};
+function show(t){const p=t==='play';$('play').style.display=p?'block':'none';$('teach').style.display=p?'none':'block';$('levels').scrollIntoView?.({block:'nearest'})}
+$('tTeach').onclick=()=>show('teach');$('bBackPlay').onclick=()=>show('play');
+function fromForm(){const w=parseList($('tWords').value);if(!w.length){$('tMsg').textContent='Add at least one word with 3 to 10 letters.';return null}return {t:$('tTitle').value.trim().slice(0,60),w,s:$('sDay').checked?'day':'any',d:dayNum(),h:$('sHint').checked}}
+$('bTry').onclick=()=>{const c=fromForm();if(!c)return;custom=c;store.set(KEY+'custom',c);history.replaceState(null,'','#'+enc(c));$('tMsg').textContent=c.w.length+' words ready.';show('play');setGame(game)};
 $('bLink').onclick=async()=>{const c=fromForm();if(!c)return;const url=location.href.split('#')[0]+'#'+enc(c);$('link').textContent=url;try{await navigator.clipboard.writeText(url);$('tMsg').textContent='Link copied. Share it with your students.'}catch(e){$('tMsg').textContent='Copy the link below and share it with your students.'}};
-$('bClear').onclick=()=>{custom=null;store.set(KEY+'custom',null);history.replaceState(null,'',location.pathname+location.search+(allow&&!location.search?'#'+allow.join('-'):''));$('tMsg').textContent='';show('play');newGame(false)};
+$('bClear').onclick=()=>{custom=null;store.set(KEY+'custom',null);history.replaceState(null,'',location.pathname+location.search+(allow&&!location.search?'#'+allow.join('-'):''));$('tMsg').textContent='';show('play');setGame(game)};
 
 function boot(d){
-  const h=location.hash.slice(1),c=dec(h),q=new URLSearchParams(location.search).get('grades')||'';allow=c?null:(lock(h)||lock(q));$('tTeach').style.display=allow?'none':'';$('tPlay').style.display=allow?'none':'';
-  if(c&&Array.isArray(c.w)&&c.w.length)custom=c;else if(d&&d.custom)custom=d.custom;else custom=store.get(KEY+'custom');
-  if(d&&d.level)level=d.level;
+  const h=location.hash.slice(1),c=dec(h),qs=new URLSearchParams(location.search),q=qs.get('grades')||'';allow=c?null:(lock(h)||lock(q));
+  $('footT').style.display=allow?'none':'';
+  const qg=qs.get('game');if(['word','search','cross'].includes(qg)&&!store.get(KEY+'gamePicked'))game=qg;
+  if(c&&Array.isArray(c.w)&&c.w.length)custom=c;else if(d&&d.custom)custom=d.custom;else custom=allow?null:store.get(KEY+'custom');
+  if(d&&d.level)level=d.level;if(d&&d.game)game=d.game;
   if(custom){$('tTitle').value=custom.t||'';$('tWords').value=custom.w.map(([w,c])=>w+(c?': '+c:'')).join('\n');$('sDay').checked=custom.s==='day';$('sAll').checked=custom.s!=='day';$('sHint').checked=!!custom.h}
-  if(d&&d.st){st=d.st;draw()}else newGame(false);
+  show('play');setGame(game);
 }
-addEventListener('hashchange',()=>{const h=location.hash.slice(1),c=dec(h);if(c){custom=c;newGame(false)}else if(lock(h)){allow=lock(h);$('tTeach').style.display='none';$('tPlay').style.display='none';show('play');custom=null;newGame(false)}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1),c=dec(h);if(c){custom=c;setGame(game)}else if(lock(h)){allow=lock(h);$('footT').style.display='none';custom=null;show('play');setGame(game)}});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
