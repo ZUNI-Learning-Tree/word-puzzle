@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZUNI Word Puzzle</title>
-<meta name="claude:search" content="A free, ad-free word guessing game for kids, like Wordle. Players guess a hidden word in six tries, with green and yellow tiles showing which letters are right. Kids pick their grade, from kindergarten sight words to high school vocabulary, and teachers can type their own vocabulary words with clues to make a word of the day.">
+<title>Word Curious</title>
+<meta name="claude:search" content="Word Curious is a free, ad-free word guessing game for kids from ZUNI, with a curious frog mascot. Players guess a hidden word in six tries, with green and yellow tiles showing which letters are right. Kids pick their grade, from kindergarten sight words to high school vocabulary, and teachers can type their own vocabulary words with clues to make a word of the day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,16 +24,17 @@ button{cursor:pointer}
 header{background:var(--deep);color:#fff;padding:14px 16px}
 :root{--hd:light-dark(#2f6b1f,#1d4a14)}header{background:var(--hd)}
 .hd{max-width:760px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:56px;height:56px;border-radius:50%;background:#fff;flex:none}
 .hd h1{margin:0;font-size:28px;line-height:1.05;font-weight:800;flex:1 1 200px}
 .hd h1 small{display:block;font-size:15px;font-weight:600;opacity:.85}
-.tabs{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.15);color:#fff;font-weight:700}
 .tabs button[aria-pressed=true]{background:#fff;color:#2f6b1f}
 </style>
 <header><div class="hd">
-<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="17" r="13" fill="#9ad456"/><circle cx="13" cy="20" r="8" fill="#7cb82f"/><circle cx="31" cy="20" r="8" fill="#7cb82f"/><rect x="19.5" y="24" width="5" height="16" rx="2" fill="#fff"/></svg>
-<h1>ZUNI Word Puzzle<small>Guess the word in 6 tries</small></h1>
-<nav class="tabs"><button id="tPlay" aria-pressed="true">Play</button><button id="tTeach" aria-pressed="false">For teachers</button></nav>
+<img class="logo" src="data:image/webp;base64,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" width="56" height="56" alt="">
+<h1>Word Curious<small>Guess the word in 6 tries · from ZUNI</small></h1>
+<nav class="tabs"><button id="tPlay" aria-pressed="true">Play</button><button id="tTeach" aria-pressed="false">For teachers</button><button id="bStats" aria-pressed="false">My stats</button></nav>
 </div></header>
 
 <style>
@@ -59,6 +60,24 @@ main{max-width:760px;margin:auto;padding:16px}
 .k{flex:1 1 0;max-width:46px;min-height:52px;border:0;border-radius:10px;background:light-dark(#dfe9d4,#2c4632);font-weight:800;font-size:18px;text-transform:uppercase}
 .k.hit,.k.near,.k.miss{color:#fff}
 .k.wide{max-width:76px;flex-grow:1.6;font-size:14px}
+#acts{display:flex;gap:8px;justify-content:center;margin:0 auto 8px;max-width:420px}
+.act{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:48px;font-weight:800;font-size:16px}
+.act#bHint{border-color:#f5a21b;color:light-dark(#9a5a00,#f5b84a)}
+.act.big{flex:1;border-color:var(--sky);background:var(--sky);color:#fff;font-size:18px}
+.act:disabled{opacity:.45;cursor:default}
+#hintline{min-height:0;text-align:center;font-weight:700;color:var(--deep);margin:0 0 6px}
+#hintline:empty{display:none}
+#stats{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
+#stats[hidden]{display:none}
+.sbox{background:var(--card);border-radius:18px;padding:18px;width:min(100%,420px);text-align:center}
+.sbox h2{margin:0 0 10px;font-size:24px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.nums b{display:block;font-size:26px;line-height:1.1}
+.nums span{font-size:13px;color:var(--soft)}
+.dist{display:grid;gap:4px;text-align:start;font-weight:700;font-size:14px}
+.dr{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;align-items:center}
+.dr i{display:block;background:var(--miss);color:#fff;font-style:normal;padding:2px 8px;border-radius:6px;min-width:26px;text-align:end}
+.dr i.now{background:var(--hit)}
 #done{display:none;margin:16px auto 0;max-width:520px;background:var(--card);border:3px solid var(--leaf);border-radius:18px;padding:16px;text-align:center}
 #done h2{margin:0 0 4px;font-size:26px;line-height:1.1}
 #done .w{font-size:32px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
@@ -71,9 +90,12 @@ main{max-width:760px;margin:auto;padding:16px}
 <div class="bar" id="levels"></div>
 <p id="tag"></p>
 <div id="board" aria-label="Game board"></div>
+<div id="acts"><button class="act" id="bHint">Hint</button><button class="act big" id="bEnter">Enter</button><button class="act" id="bBack" aria-label="Delete a letter">⌫ Delete</button></div>
+<p id="hintline" aria-live="polite"></p>
 <p id="msg" role="status" aria-live="polite"></p>
 <div id="kb" aria-label="Keyboard"></div>
 <div id="done"></div>
+<div id="stats" role="dialog" aria-modal="true" aria-labelledby="stH" hidden><div class="sbox"><h2 id="stH">My stats</h2><div id="stBody"></div><button class="go" id="stClose">Close</button></div></div>
 <p class="how"><b class="hit">Green</b> right letter, right spot · <b class="near">Yellow</b> in the word, wrong spot · <b class="miss">Gray</b> not in the word</p>
 </main>
 
@@ -155,8 +177,9 @@ function newGame(again){
   let p=pick(list,again?'any':sched,start);
   if(again&&p.daily===false&&list.length>1&&st&&st.word===list[p.i][0])p.i=(p.i+1)%list.length;
   const [word,clue]=list[p.i];
-  st={id,word,clue,hint,name,daily:p.daily,day:dayNum(),rows:[],cur:'',over:false,won:false};
+  st={id,word,clue,hint,name,daily:p.daily,day:dayNum(),rows:[],cur:'',over:false,won:false,hints:[]};
   if(p.daily){const saved=store.get(KEY+'g-'+id+'-'+word);if(saved&&saved.day===st.day)st=saved}
+  st.hints=st.hints||[];
   draw();
 }
 function save(){if(st.daily)store.set(KEY+'g-'+st.id+'-'+st.word,st);window.claude?.hot?.snapshot?.(()=>({st,custom,level}))}
@@ -171,8 +194,11 @@ function draw(){
   const best={};st.rows.forEach(g=>score(g,st.word).forEach((s,i)=>{const c=g[i],o=best[c];if(s==='hit'||(s==='near'&&o!=='hit')||!o)best[c]=s}));
   const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
   $('kb').innerHTML=rows.map((r,i)=>'<div class="kr">'+(i===2?'<button class="k wide" data-k="enter">Enter</button>':'')+[...r].map(c=>'<button class="k '+(best[c]||'')+'" data-k="'+c+'">'+c+'</button>').join('')+(i===2?'<button class="k wide" data-k="back" aria-label="Delete">⌫</button>':'')+'</div>').join('');
+  $('hintline').textContent=st.hints.join(' · ');
+  $('bHint').disabled=st.over||st.hints.length>=maxHints();
+  $('bEnter').disabled=st.over;$('bBack').disabled=st.over;
   const d=$('done');
-  if(st.over){d.style.display='block';d.innerHTML='<h2>'+(st.won?['Amazing!','Super!','Great job!','Nice work!','You got it!','Phew!'][st.rows.length-1]:'Good try!')+'</h2><p>The word was</p><div class="w">'+esc(st.word)+'</div>'+(st.clue?'<p><b>Meaning:</b> '+esc(st.clue)+'</p>':'')+(st.daily?'<p class="note">Come back tomorrow for a new word.</p>':'')+'<button class="go" id="again">Play a practice word</button>'}
+  if(st.over){d.style.display='block';d.innerHTML='<h2>'+(st.won?['Amazing!','Super!','Great job!','Nice work!','You got it!','Phew!'][st.rows.length-1]:'Good try!')+'</h2><p>The word was</p><div class="w">'+esc(st.word)+'</div>'+(st.clue?'<p><b>Meaning:</b> '+esc(st.clue)+'</p>':'')+(st.daily?'<p class="note">Come back tomorrow for a new word.</p>':'')+'<button class="go" id="again">Play a practice word</button> <button class="sec" id="seeStats">My stats</button>'}
   else d.style.display='none';
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -183,16 +209,48 @@ function key(k){
     if(st.cur.length<n){say('Type '+n+' letters');const r=$('r'+st.rows.length);r&&(r.classList.remove('shake'),void r.offsetWidth,r.classList.add('shake'));return}
     st.rows.push(st.cur);st.cur='';
     if(st.rows[st.rows.length-1]===st.word){st.over=true;st.won=true}else if(st.rows.length>=MAX)st.over=true;
-    if(st.over){const s=store.get(KEY+'stats')||{p:0,w:0};s.p++;if(st.won)s.w++;store.set(KEY+'stats',s)}
+    if(st.over)record();
     save();draw();return;
   }
   if(k==='back'){st.cur=st.cur.slice(0,-1);save();draw();return}
   if(/^[a-z]$/.test(k)&&st.cur.length<n){st.cur+=k;save();draw();const t=$('r'+st.rows.length)?.children[st.cur.length-1];t&&t.classList.add('pop')}
 }
+function maxHints(){return Math.min(st.clue&&!st.hint?3:2,st.word.length-1)}
+function hint(){
+  if(st.over||st.hints.length>=maxHints())return;
+  if(st.clue&&!st.hint&&!st.hints.some(h=>h.startsWith('Meaning'))){st.hints.push('Meaning: '+st.clue)}
+  else{
+    const known=new Set();st.rows.forEach(g=>score(g,st.word).forEach((x,i)=>{if(x==='hit')known.add(i)}));
+    st.hints.forEach(h=>{const m=/^Letter (\d+)/.exec(h);if(m)known.add(+m[1]-1)});
+    const open=[...st.word].map((_,i)=>i).filter(i=>!known.has(i));
+    if(!open.length){say('You already know every letter!');return}
+    const i=open[Math.floor(Math.random()*open.length)];
+    st.hints.push('Letter '+(i+1)+' is '+st.word[i].toUpperCase());
+  }
+  save();draw();
+}
+function statKey(){return KEY+'st-'+(custom?'c':st.id)}
+function record(){
+  const s=Object.assign({p:0,w:0,streak:0,best:0,dist:[0,0,0,0,0,0],last:null,h:0},store.get(statKey())||{});
+  s.p++;if(st.hints.length)s.h++;
+  if(st.won){s.w++;s.dist[st.rows.length-1]++}
+  if(st.daily){if(st.won){s.streak=s.last===st.day-1?s.streak+1:1;s.last=st.day;s.best=Math.max(s.best,s.streak)}else{s.streak=0;s.last=st.day}}
+  store.set(statKey(),s);
+}
+function showStats(){
+  const s=Object.assign({p:0,w:0,streak:0,best:0,dist:[0,0,0,0,0,0]},store.get(statKey())||{});
+  const mx=Math.max(1,...s.dist),lvl=custom?(custom.t||'Teacher word list'):(LV.find(l=>l.id===st.id)||{}).name;
+  $('stH').textContent='My stats'+(lvl?' · '+(/^[0-9K]/.test(lvl)&&lvl.length<5?(lvl==='K'?'Kindergarten':lvl+' grade'):lvl):'');
+  $('stBody').innerHTML='<div class="nums"><div><b>'+s.p+'</b><span>Played</span></div><div><b>'+(s.p?Math.round(100*s.w/s.p):0)+'%</b><span>Won</span></div><div><b>'+s.streak+'</b><span>Day streak</span></div><div><b>'+s.best+'</b><span>Best streak</span></div></div><p class="note" style="margin:0 0 6px">Guesses it took to win</p><div class="dist">'+s.dist.map((n,i)=>'<div class="dr"><span>'+(i+1)+'</span><i class="'+(st.over&&st.won&&st.rows.length===i+1?'now':'')+'" style="width:'+Math.max(8,Math.round(100*n/mx))+'%">'+n+'</i></div>').join('')+'</div>';
+  $('stats').hidden=false;$('stClose').focus();
+}
+$('bHint').onclick=hint;$('bEnter').onclick=()=>key('enter');$('bBack').onclick=()=>key('back');
+$('bStats').onclick=showStats;$('stClose').onclick=()=>{$('stats').hidden=true};
+$('stats').addEventListener('click',e=>{if(e.target.id==='stats')$('stats').hidden=true});
 $('kb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
-document.addEventListener('keydown',e=>{if($('play').style.display==='none'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='enter'||k==='backspace'||/^[a-z]$/.test(k)){e.preventDefault();key(k==='backspace'?'back':k)}});
+document.addEventListener('keydown',e=>{if(!$('stats').hidden){if(e.key==='Escape')$('stats').hidden=true;return}if($('play').style.display==='none'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='enter'||k==='backspace'||/^[a-z]$/.test(k)){e.preventDefault();key(k==='backspace'?'back':k)}});
 $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;level=b.dataset.l;store.set(KEY+'level',level);newGame(false)});
-$('done').addEventListener('click',e=>{if(e.target.id==='again')newGame(true)});
+$('done').addEventListener('click',e=>{if(e.target.id==='again')newGame(true);if(e.target.id==='seeStats')showStats()});
 
 function show(t){const p=t==='play';$('play').style.display=p?'block':'none';$('teach').style.display=p?'none':'block';$('tPlay').setAttribute('aria-pressed',p);$('tTeach').setAttribute('aria-pressed',!p)}
 $('tPlay').onclick=()=>show('play');$('tTeach').onclick=()=>show('teach');
@@ -202,13 +260,13 @@ $('bLink').onclick=async()=>{const c=fromForm();if(!c)return;const url=location.
 $('bClear').onclick=()=>{custom=null;store.set(KEY+'custom',null);history.replaceState(null,'',location.pathname+location.search+(allow&&!location.search?'#'+allow.join('-'):''));$('tMsg').textContent='';show('play');newGame(false)};
 
 function boot(d){
-  const h=location.hash.slice(1),c=dec(h),q=new URLSearchParams(location.search).get('grades')||'';allow=c?null:(lock(h)||lock(q));$('tTeach').style.display=allow?'none':'';
+  const h=location.hash.slice(1),c=dec(h),q=new URLSearchParams(location.search).get('grades')||'';allow=c?null:(lock(h)||lock(q));$('tTeach').style.display=allow?'none':'';$('tPlay').style.display=allow?'none':'';
   if(c&&Array.isArray(c.w)&&c.w.length)custom=c;else if(d&&d.custom)custom=d.custom;else custom=store.get(KEY+'custom');
   if(d&&d.level)level=d.level;
   if(custom){$('tTitle').value=custom.t||'';$('tWords').value=custom.w.map(([w,c])=>w+(c?': '+c:'')).join('\n');$('sDay').checked=custom.s==='day';$('sAll').checked=custom.s!=='day';$('sHint').checked=!!custom.h}
   if(d&&d.st){st=d.st;draw()}else newGame(false);
 }
-addEventListener('hashchange',()=>{const h=location.hash.slice(1),c=dec(h);if(c){custom=c;newGame(false)}else if(lock(h)){allow=lock(h);$('tTeach').style.display='none';show('play');custom=null;newGame(false)}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1),c=dec(h);if(c){custom=c;newGame(false)}else if(lock(h)){allow=lock(h);$('tTeach').style.display='none';$('tPlay').style.display='none';show('play');custom=null;newGame(false)}});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
