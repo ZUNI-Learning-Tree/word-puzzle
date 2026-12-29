@@ -65,7 +65,7 @@ main{max-width:760px;margin:auto;padding:12px 16px 20px;position:relative;z-inde
 /* Curious Word */
 #board{display:grid;gap:7px;justify-content:center;margin:0 auto 14px}
 .row{display:grid;gap:7px;grid-auto-flow:column}
-.tile{position:relative;width:min(13vw,56px);aspect-ratio:1;display:grid;place-items:center;border:3px solid var(--line);border-radius:12px;background:var(--card);font-size:min(7vw,30px);font-weight:800;text-transform:uppercase}
+.tile{position:relative;width:min(13vw,56px,8vh);aspect-ratio:1;display:grid;place-items:center;border:3px solid var(--line);border-radius:12px;background:var(--card);font-size:min(7vw,30px);font-weight:800;text-transform:uppercase}
 .tile.f{border-color:var(--soft)}
 .tile.hit,.tile.near,.tile.miss{border-color:transparent}
 .hit{background:var(--hit)!important;color:var(--hitInk)}.near{background:var(--near)!important;color:var(--nearInk)}.miss{background:var(--miss)!important;color:#fff}
@@ -112,6 +112,17 @@ main{max-width:760px;margin:auto;padding:12px 16px 20px;position:relative;z-inde
 .clues li.ok::after{content:'';display:inline-block;width:1em;height:1em;margin-inline-start:6px;background:var(--pg);-webkit-mask:var(--print) center/contain no-repeat;mask:var(--print) center/contain no-repeat;vertical-align:-.12em}
 .clues li span{font-weight:800;margin-inline-end:4px}
 
+/* wide screens: board left, keyboard right; crossword clues beside the grid */
+@media (min-width:900px){
+main{max-width:1060px}
+#gWord:not([hidden]){display:grid;grid-template-columns:auto minmax(0,520px);column-gap:36px;justify-content:center;align-items:start;grid-template-areas:'tag tag' 'board msg' 'board hint' 'board acts' 'board kb' 'board .' 'done done' 'how how'}
+#tag{grid-area:tag}#board{grid-area:board;margin:0}#msg{grid-area:msg}#hintline{grid-area:hint}#gWord>.acts{grid-area:acts;max-width:none;width:100%}#kb{grid-area:kb;max-width:none;width:100%}#done{grid-area:done}#gWord>.how{grid-area:how}
+#gWord>.acts,#msg,#hintline{align-self:end}
+.tile{width:min(64px,9vh)}
+#gCross:not([hidden]){display:grid;grid-template-columns:minmax(0,auto) minmax(260px,400px);column-gap:36px;justify-content:center;align-items:start;grid-template-areas:'ctag ctag' 'cgrid cmsg' 'cgrid cacts' 'cgrid clues' 'cdone cdone' 'chow chow'}
+#ctag{grid-area:ctag}#cgrid{grid-area:cgrid;margin:0;width:min(var(--gw),56vw,70vh)}#cmsg{grid-area:cmsg}#gCross>.acts{grid-area:cacts}#clues{grid-area:clues;grid-template-columns:1fr}#cdone{grid-area:cdone}#gCross>.how{grid-area:chow}
+#sgrid{width:min(100%,var(--gw),68vh)}
+}
 /* stats & words */
 #stats{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
 #stats[hidden]{display:none}
@@ -165,7 +176,7 @@ textarea{min-height:180px}
 <section id="gWord">
 <p class="tagline" id="tag"></p>
 <div id="board" aria-label="Game board"></div>
-<div class="acts"><button class="act hint" id="bHint">Hint</button><button class="act big" id="bEnter">Enter</button><button class="act" id="bBack" aria-label="Delete a letter">⌫ Delete</button></div>
+<div class="acts"><button class="act hint" id="bHint">Hint</button><button class="act big" id="bEnter">Enter</button><button class="act" id="bBack" aria-label="Delete a letter">⌫ Delete</button><button class="act big" id="bAgain" hidden>Play again</button><button class="act" id="bMine" hidden>My words</button></div>
 <p class="hintline" id="hintline" aria-live="polite"></p>
 <p class="msg" id="msg" role="status" aria-live="polite"></p>
 <div id="kb" aria-label="Keyboard"></div>
@@ -292,9 +303,10 @@ function draw(){
   const best={};st.rows.forEach(g=>score(g,st.word).forEach((s,i)=>{const c=g[i],o=best[c];if(s==='hit'||(s==='near'&&o!=='hit')||!o)best[c]=s}));
   const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
   $('kb').innerHTML=rows.map((r,i)=>'<div class="kr">'+(i===2?'<button class="k wide" data-k="enter">Enter</button>':'')+[...r].map(c=>'<button class="k '+(best[c]||'')+'" data-k="'+c+'">'+c+'</button>').join('')+(i===2?'<button class="k wide" data-k="back" aria-label="Delete">⌫</button>':'')+'</div>').join('');
-  $('hintline').textContent=st.hints.join(' · ');
+  $('hintline').textContent=st.over?(st.won?'You got it! ':'')+'The word was '+st.word.toUpperCase()+(st.clue?': '+st.clue:''):st.hints.join(' · ');
   $('bHint').disabled=st.over||st.hints.length>=maxHints();
   $('bEnter').disabled=st.over;$('bBack').disabled=st.over;
+  ['bHint','bEnter','bBack'].forEach(i=>$(i).hidden=st.over);$('bAgain').hidden=!st.over;$('bMine').hidden=!st.over;
   const d=$('done');
   if(st.over){d.style.display='block';d.innerHTML=(st.won?prints(3):'')+'<h2>'+(st.won?cheers[st.rows.length-1]:'Good try!')+'</h2><p>The word was</p><div class="w">'+esc(st.word)+'</div>'+(st.clue?'<p><b>Meaning:</b> '+esc(st.clue)+'</p>':'')+(st.daily?'<p class="note">Come back tomorrow for a new word.</p>':'')+'<button class="go" data-a="again">Play a practice word</button> <button class="go" data-a="stats">My stats &amp; words</button>'}
   else d.style.display='none';
@@ -378,7 +390,7 @@ function drawSearch(){
   const mark={};ss.words.forEach((w,k)=>{if(w.f)w.cells.forEach(([a,b])=>mark[a+','+b]='f'+(k%2))});
   const g=$('sgrid');g.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';g.style.setProperty('--gw',(n*46)+'px');g.style.setProperty('--fs',fs);
   g.innerHTML=ss.grid.map((row,i)=>row.map((ch,j)=>'<div class="sc '+(mark[i+','+j]||'')+'" data-r="'+i+'" data-c="'+j+'" role="gridcell">'+ch+'</div>').join('')).join('');
-  $('sHintB').disabled=ss.found>=ss.words.length;
+  $('sHintB').disabled=ss.found>=ss.words.length;$('sHintB').hidden=ss.found>=ss.words.length;$('sNew').classList.toggle('big',ss.found>=ss.words.length);$('sNew').textContent=ss.found>=ss.words.length?'Play again':'New puzzle';
   const d=$('sdone');
   if(ss.found>=ss.words.length){d.style.display='block';d.innerHTML=prints(3)+'<h2>You found them all!</h2><p>'+ss.words.map(w=>'<b>'+esc(w.w)+'</b>').join(' · ')+'</p><button class="go" data-a="snew">New puzzle</button> <button class="go" data-a="stats">My stats &amp; words</button>'}else d.style.display='none';
 }
@@ -461,7 +473,7 @@ function drawCross(){
   $('clues').innerHTML=(across.length?'<div><h3>Across</h3><ol>'+across.map(li).join('')+'</ol></div>':'')+(downs.length?'<div><h3>Down</h3><ol>'+downs.map(li).join('')+'</ol></div>':'');
   const solved=cs.words.every(w=>w.ok);
   $('ctag').textContent='Fill in the crossword from the clues · '+(cs.daily?'Puzzle of the day':'Practice puzzle')+' · '+cs.words.filter(w=>w.ok).length+' of '+cs.words.length+' solved';
-  $('cHint').disabled=solved;$('cCheck').disabled=solved;
+  $('cHint').disabled=solved;$('cCheck').disabled=solved;$('cHint').hidden=solved;$('cCheck').hidden=solved;$('cNew').classList.toggle('big',solved);$('cNew').textContent=solved?'Play again':'New puzzle';
   hiCur();
   const d=$('cdone');
   if(solved){d.style.display='block';d.innerHTML=prints(3)+'<h2>Crossword solved!</h2><p>'+cs.words.map(w=>'<b>'+esc(w.w)+'</b>').join(' · ')+'</p><button class="go" data-a="cnew">New puzzle</button> <button class="go" data-a="stats">My stats &amp; words</button>'}else d.style.display='none';
@@ -525,7 +537,7 @@ function showStats(){
 }
 
 /* ---------- events ---------- */
-$('bHint').onclick=hint;$('bEnter').onclick=()=>key('enter');$('bBack').onclick=()=>key('back');
+$('bAgain').onclick=()=>newGame(true);$('bMine').onclick=showStats;$('bHint').onclick=hint;$('bEnter').onclick=()=>key('enter');$('bBack').onclick=()=>key('back');
 $('sHintB').onclick=searchHint;$('sNew').onclick=()=>newSearch(true);
 $('cHint').onclick=crossHint;$('cCheck').onclick=()=>checkWords(false);$('cNew').onclick=()=>newCross(true);
 $('bStats').onclick=showStats;$('stClose').onclick=()=>{$('stats').hidden=true};
