@@ -95,7 +95,9 @@ main{max-width:760px;margin:auto;padding:12px 16px 20px;position:relative;z-inde
 .sc.f1{background:var(--near);color:var(--nearInk);border-color:transparent}
 .sc.start{outline:3px solid var(--orange);outline-offset:-3px}
 #slist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px;padding:0;list-style:none}
-#slist li{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+.say{border:0;background:var(--sage);color:#214E1F;border-radius:999px;min-width:40px;min-height:40px;padding:0 10px;font-size:18px;line-height:1;cursor:pointer;margin-inline-start:6px;vertical-align:middle}
+.say:active{transform:scale(.94)}
+#slist li{cursor:pointer;background:var(--card);border-radius:999px;padding:4px 12px;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
 #slist li.got{border-color:var(--pg);color:var(--soft);text-decoration:line-through}
 #slist li.got .fp{color:var(--pg);margin-inline-end:4px}
 
@@ -253,6 +255,11 @@ const dayNum=d=>{d=d||new Date();return Math.floor(Date.UTC(d.getFullYear(),d.ge
 const MAX=6;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FP='<span class="fp" aria-hidden="true"></span>';
+/* read aloud with the device's built-in voice (free, works offline on most devices) */
+const canSay='speechSynthesis' in window;
+function speak(txt){if(!canSay||!txt)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.82;const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)US/i.test(v.lang));const v=vs.find(v=>/natural|samantha|google us|aria|jenny/i.test(v.name))||vs[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=(txt,label)=>canSay&&txt?'<button class="say" type="button" data-say="'+esc(txt)+'" aria-label="'+esc(label||'Read aloud')+'">🔊</button>':'';
+if(canSay)try{speechSynthesis.getVoices()}catch(e){}
 let custom=null,level=store.get(KEY+'level')||'k',st=null,allow=null,game=store.get(KEY+'game')||'word';
 
 /* side trails of frog prints */
@@ -318,7 +325,9 @@ function draw(){
   const best={};st.rows.forEach(g=>score(g,st.word).forEach((s,i)=>{const c=g[i],o=best[c];if(s==='hit'||(s==='near'&&o!=='hit')||!o)best[c]=s}));
   const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
   $('kb').innerHTML=rows.map((r,i)=>'<div class="kr">'+(i===2?'<button class="k wide" data-k="enter">Enter</button>':'')+[...r].map(c=>'<button class="k '+(best[c]||'')+'" data-k="'+c+'">'+c+'</button>').join('')+(i===2?'<button class="k wide" data-k="back" aria-label="Delete">⌫</button>':'')+'</div>').join('');
-  $('hintline').textContent=st.over?(st.won?'You got it! ':'')+'The word was '+st.word.toUpperCase()+(st.clue?': '+st.clue:''):st.hints.join(' · ');
+  const ht=st.over?(st.won?'You got it! ':'')+'The word was '+st.word.toUpperCase()+(st.clue?': '+st.clue:''):st.hints.join(' · ');
+  const hs=st.over?st.word+'. '+(st.clue||''):(st.hints.some(h=>h.startsWith('Meaning'))?st.clue:'');
+  $('hintline').innerHTML=esc(ht)+(ht?sayBtn(hs,st.over?'Hear the word and its meaning':'Hear the meaning'):'');
   $('bHint').disabled=st.over||st.hints.length>=maxHints();
   $('bEnter').disabled=st.over;$('bBack').disabled=st.over;
   ['bHint','bEnter','bBack'].forEach(i=>$(i).hidden=st.over);$('bAgain').hidden=!st.over;$('bMine').hidden=!st.over;
@@ -401,7 +410,7 @@ function saveSearch(){if(ss.daily)store.set(KEY+'s-'+(custom?'c':level),{day:day
 function drawSearch(){
   const n=ss.n,fs=n<=6?'min(7vw,30px)':n<=8?'min(5.6vw,26px)':n<=10?'min(4.6vw,22px)':'min(3.9vw,19px)';
   $('stag').textContent='Find the hidden words · '+(ss.daily?'Puzzle of the day':'Practice puzzle')+' · '+ss.words.filter(w=>w.f).length+' of '+ss.words.length+' found';
-  $('slist').innerHTML=ss.words.map(w=>'<li class="'+(w.f?'got':'')+'">'+(w.f?FP:'')+esc(w.w)+'</li>').join('');
+  $('slist').innerHTML=ss.words.map(w=>'<li class="'+(w.f?'got':'')+'" data-say="'+esc(w.w)+'" title="Tap to hear it">'+(w.f?FP:'')+esc(w.w)+(canSay?' <span aria-hidden="true" style="font-size:14px">🔊</span>':'')+'</li>').join('');
   const mark={};ss.words.forEach((w,k)=>{if(w.f)w.cells.forEach(([a,b])=>mark[a+','+b]='f'+(k%2))});
   const g=$('sgrid');g.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';g.style.setProperty('--gw',(n*46)+'px');g.style.setProperty('--fs',fs);
   g.innerHTML=ss.grid.map((row,i)=>row.map((ch,j)=>'<div class="sc '+(mark[i+','+j]||'')+'" data-r="'+i+'" data-c="'+j+'" role="gridcell">'+ch+'</div>').join('')).join('');
@@ -415,7 +424,7 @@ function trySel(cells){
   if(!cells||cells.length<2)return false;const s=cells.map(([a,b])=>ss.grid[a][b]).join(''),rev=[...s].reverse().join('');
   const hit=ss.words.find(w=>!w.f&&(w.w===s||w.w===rev)&&(w.cells.every(([a,b],i)=>(cells[i][0]===a&&cells[i][1]===b))||w.cells.every(([a,b],i)=>(cells[cells.length-1-i][0]===a&&cells[cells.length-1-i][1]===b))))||ss.words.find(w=>!w.f&&(w.w===s||w.w===rev));
   if(!hit)return false;
-  hit.f=true;hit.cells=cells;ss.found++;$('smeaning').innerHTML=FP+' <b>'+esc(hit.w)+'</b>'+(hit.c?': '+esc(hit.c):'');
+  hit.f=true;hit.cells=cells;ss.found++;$('smeaning').innerHTML=FP+' <b>'+esc(hit.w)+'</b>'+(hit.c?': '+esc(hit.c):'')+sayBtn(hit.w+'. '+(hit.c||''),'Hear the word and its meaning');
   logWord(hit.w,hit.c,true,0,'search');saveSearch();drawSearch();return true;
 }
 (()=>{
@@ -429,7 +438,7 @@ function trySel(cells){
     sel=sel?null:c;paintSel([]);document.querySelectorAll('.sc.start').forEach(x=>x.classList.remove('start'));if(sel)g.children[c[0]*ss.n+c[1]]?.classList.add('start');
   });
 })();
-function searchHint(){const w=ss.words.find(x=>!x.f);if(!w)return;ss.hints++;const [a,b]=w.cells[0];const el=$('sgrid').children[a*ss.n+b];el.classList.add('start');$('smeaning').textContent='Look for '+w.w.toUpperCase()+'. It starts at the square with the orange ring.';sel=[a,b]}
+function searchHint(){const w=ss.words.find(x=>!x.f);if(!w)return;ss.hints++;const [a,b]=w.cells[0];const el=$('sgrid').children[a*ss.n+b];el.classList.add('start');$('smeaning').innerHTML=esc('Look for '+w.w.toUpperCase()+'. It starts at the square with the orange ring.')+sayBtn(w.w,'Hear the word');sel=[a,b]}
 
 /* ---------- Curious Cross ---------- */
 let cs=null,cur=null;
@@ -484,7 +493,7 @@ function drawCross(){
     h+='<div class="cc'+(goodCells.has(k)?' good':'')+'" data-x="'+x+'" data-y="'+y+'">'+(nums[k]?'<b>'+nums[k]+'</b>':'')+'<input aria-label="Row '+(y+1)+', column '+(x+1)+'" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(cs.fill[k]||'')+'"'+(goodCells.has(k)?' readonly':'')+'></div>'}
   g.innerHTML=h;
   const across=cs.words.filter(w=>w.dx),downs=cs.words.filter(w=>w.dy);
-  const li=w=>'<li data-k="'+cs.words.indexOf(w)+'" class="'+(w.ok?'ok ':'')+(cur&&cs.words[cur.k]===w?'cur':'')+'"><span>'+w.num+'.</span>'+esc(w.c||'('+w.w.length+' letters)')+' <small class="note">('+w.w.length+')</small></li>';
+  const li=w=>'<li data-k="'+cs.words.indexOf(w)+'" class="'+(w.ok?'ok ':'')+(cur&&cs.words[cur.k]===w?'cur':'')+'"><span>'+w.num+'.</span>'+esc(w.c||'('+w.w.length+' letters)')+' <small class="note">('+w.w.length+')</small>'+sayBtn((w.c||'A word')+'. '+w.w.length+' letters.','Hear the clue')+'</li>';
   $('clues').innerHTML=(across.length?'<div><h3>Across</h3><ol>'+across.map(li).join('')+'</ol></div>':'')+(downs.length?'<div><h3>Down</h3><ol>'+downs.map(li).join('')+'</ol></div>':'');
   const solved=cs.words.every(w=>w.ok);
   $('ctag').textContent='Fill in the crossword from the clues · '+(cs.daily?'Puzzle of the day':'Practice puzzle')+' · '+cs.words.filter(w=>w.ok).length+' of '+cs.words.length+' solved';
@@ -541,7 +550,7 @@ function wordsPanel(){
   if(!log.length)return '<h3>My words</h3><p class="note">Words you play in any game will show up here.</p>';
   const seen=new Set(),u=log.filter(x=>!seen.has(x.w)&&seen.add(x.w));
   const lab=x=>x.m==='search'?'found':x.m==='cross'?'crossword':x.ok?'guess '+x.g:'try again';
-  return '<h3>My words <span class="note">('+u.length+')</span></h3><p class="note" style="margin:0 0 6px">Can you read them? Tap a word to see what it means.</p><div class="wl">'+u.slice(0,300).map(x=>'<button class="wc '+(x.ok?'ok':'no')+'" data-c="'+esc(x.c)+'">'+esc(x.w)+'<small>'+lab(x)+'</small></button>').join('')+'</div><p id="wm" class="note" aria-live="polite"></p>';
+  return '<h3>My words <span class="note">('+u.length+')</span></h3><p class="note" style="margin:0 0 6px">Can you read them? Tap a word to hear it and see what it means.</p><div class="wl">'+u.slice(0,300).map(x=>'<button class="wc '+(x.ok?'ok':'no')+'" data-c="'+esc(x.c)+'">'+esc(x.w)+'<small>'+lab(x)+'</small></button>').join('')+'</div><p id="wm" class="note" aria-live="polite"></p>';
 }
 function showStats(){
   const s=Object.assign({p:0,w:0,streak:0,best:0,dist:[0,0,0,0,0,0]},store.get(statKey())||{});
@@ -556,7 +565,8 @@ $('bAgain').onclick=()=>newGame(true);$('bMine').onclick=showStats;$('bHint').on
 $('sHintB').onclick=searchHint;$('sNew').onclick=()=>newSearch(true);
 $('cHint').onclick=crossHint;$('cCheck').onclick=()=>checkWords(false);$('cNew').onclick=()=>newCross(true);
 $('bStats').onclick=showStats;$('stClose').onclick=()=>{$('stats').hidden=true};
-$('stats').addEventListener('click',e=>{if(e.target.id==='stats')$('stats').hidden=true;const b=e.target.closest('.wc');if(b){$('wm').textContent=b.firstChild.textContent+(b.dataset.c?': '+b.dataset.c:'')}});
+$('stats').addEventListener('click',e=>{if(e.target.id==='stats')$('stats').hidden=true;const b=e.target.closest('.wc');if(b){const w=b.firstChild.textContent;$('wm').textContent=w+(b.dataset.c?': '+b.dataset.c:'');speak(w+'. '+(b.dataset.c||''))}});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)speak(s.dataset.say)});
 $('kb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
 document.querySelector('.games').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){show('play');setGame(b.dataset.g)}});
 document.addEventListener('keydown',e=>{if(!$('stats').hidden){if(e.key==='Escape')$('stats').hidden=true;return}if(game!=='word'||$('play').style.display==='none'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='enter'||k==='backspace'||/^[a-z]$/.test(k)){e.preventDefault();key(k==='backspace'?'back':k)}});
@@ -582,7 +592,7 @@ function boot(d){
 addEventListener('hashchange',()=>{const h=location.hash.slice(1),c=dec(h);if(c){custom=c;setGame(game)}else if(lock(h)){allow=lock(h);$('footT').style.display='none';custom=null;show('play');setGame(game)}});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 /* install as an app: hidden inside ZUNI widgets (iframes) and when already installed */
-(()=>{const framed=window.top!==window,standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+(()=>{const framed=window.top!==window,standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
  if(framed||standalone||location.protocol==='file:'||!/github\.io|curiousvocab|zunilearningtree|localhost/.test(location.hostname))return;
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  let ev=null;const b=$('bInstall');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
