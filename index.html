@@ -251,6 +251,7 @@ const LV=[{"id":"k","name":"K","wl":[3,4],"words":[["and","a word that joins thi
 const BAD=["anal", "anus", "arse", "ass", "balls", "bastard", "beer", "biatch", "bitch", "bong", "boob", "boobs", "booze", "bra", "btch", "butt", "butthole", "chink", "clit", "cock", "cok", "coke", "coon", "crack", "crap", "cum", "cunt", "dam", "damn", "dead", "death", "devil", "dic", "dick", "die", "dies", "dik", "dildo", "drug", "drugs", "drunk", "dumb", "dyke", "erect", "erotic", "escort", "fag", "faggot", "fags", "fart", "farts", "fat", "fck", "fuc", "fuck", "fuk", "gay", "gook", "gun", "guns", "hate", "hell", "hitler", "hoe", "hoes", "homo", "hooker", "horny", "hump", "humping", "idiot", "jap", "jizz", "kike", "kill", "killer", "kills", "kink", "kkk", "lesbo", "lick", "loser", "lust", "meth", "moron", "nazi", "negro", "nig", "nigg", "nigga", "nip", "nipple", "nude", "nudes", "nuts", "omfg", "orgasm", "orgy", "panties", "panty", "pecker", "pee", "peed", "peeing", "peni", "penis", "perv", "phuk", "pimp", "pis", "piss", "poo", "poop", "porn", "prick", "pube", "pubes", "puss", "pussy", "queef", "racist", "rape", "raped", "rapist", "retard", "satan", "screw", "scrotum", "semen", "sex", "sexx", "sexy", "shat", "shit", "shoot", "sht", "sin", "slut", "smut", "sperm", "spic", "spik", "stfu", "strip", "stripper", "stupid", "suck", "sucks", "suicide", "tard", "testicle", "thong", "tit", "tits", "titt", "tranny", "turd", "twat", "ugly", "vag", "vagina", "wank", "weed", "weiner", "whore", "wiener", "wop", "wtf", "xxx"];
 const BAD_IN=["fuck", "fuk", "phuk", "shit", "cunt", "piss", "porn", "nigg", "fagg", "whore", "slut", "dildo", "penis", "vagina", "pussy", "bitch", "jizz", "twat", "wank", "sexy", "sexx", "rapist", "orgasm", "horny", "boob", "tits", "titt", "anal", "nude", "nazi", "hitler", "kkk"];
 const badWord=w=>{w=String(w||'').toLowerCase();return BAD.includes(w)||BAD_IN.some(b=>w.includes(b))};
+const SUBJ={S:'🔬 Science',M:'➗ Math',H:'🌎 Social Studies',L:'📖 Language Arts'};
 const $=i=>document.getElementById(i);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEY='zuni-wp-';
@@ -304,7 +305,7 @@ const prints=n=>'<div class="fps" aria-hidden="true">'+FP.repeat(n)+'</div>';
 
 /* ---------- Curious Word ---------- */
 function wordList(){
-  if(custom)return custom.w;const L=curL();const f=L.words.filter(([w])=>w.length>=L.wl[0]&&w.length<=L.wl[1]);return f.map(([w,c])=>[w,c]);
+  if(custom)return custom.w.filter(([w])=>!badWord(w));const L=curL();const f=L.words.filter(([w])=>w.length>=L.wl[0]&&w.length<=L.wl[1]&&!badWord(w));return f.map(([w,c,s])=>[w,c,s]);
 }
 function newGame(again){
   let list=wordList(),name,sched,start,hint,id;
@@ -313,8 +314,8 @@ function newGame(again){
   let i,daily;
   if(!again&&sched==='day'){const n=dayNum()-(start||0);i=custom?((n%list.length)+list.length)%list.length:Math.floor(rng(hash(id)+n)()*list.length);daily=true}
   else{i=Math.floor(Math.random()*list.length);daily=false;if(st&&list.length>1&&st.word===list[i][0])i=(i+1)%list.length}
-  const [word,clue]=list[i];
-  st={id,word,clue,hint,name,daily,day:dayNum(),rows:[],cur:'',over:false,won:false,hints:[]};
+  const [word,clue,sj]=list[i];
+  st={id,word,clue,subj:!custom&&SUBJ[sj]?sj:'',hint,name,daily,day:dayNum(),rows:[],cur:'',over:false,won:false,hints:[]};
   if(daily){const saved=store.get(KEY+'g-'+id+'-'+word);if(saved&&saved.day===st.day)st=saved}
   st.hints=st.hints||[];
   draw();
@@ -329,7 +330,7 @@ function draw(){
   const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
   $('kb').innerHTML=rows.map((r,i)=>'<div class="kr">'+(i===2?'<button class="k wide" data-k="enter">Enter</button>':'')+[...r].map(c=>'<button class="k '+(best[c]||'')+'" data-k="'+c+'">'+c+'</button>').join('')+(i===2?'<button class="k wide" data-k="back" aria-label="Delete">⌫</button>':'')+'</div>').join('');
   const ht=st.over?(st.won?'You got it! ':'')+'The word was '+st.word.toUpperCase()+(st.clue?': '+st.clue:''):st.hints.join(' · ');
-  const hs=st.over?st.word+'. '+(st.clue||''):(st.hints.some(h=>h.startsWith('Meaning'))?st.clue:'');
+  const hs=st.over?st.word+'. '+(st.clue||''):(st.hints.some(h=>h.startsWith('Meaning'))?st.clue:(st.subj&&SUBJ[st.subj]?'It\'s a '+SUBJ[st.subj].replace(/^\S+ /,'')+' word':''));
   $('hintline').innerHTML=esc(ht)+(ht?sayBtn(hs,st.over?'Hear the word and its meaning':'Hear the meaning'):'');
   $('bHint').disabled=st.over||st.hints.length>=maxHints();
   $('bEnter').disabled=st.over;$('bBack').disabled=st.over;
@@ -352,10 +353,11 @@ function key(k){
   if(k==='back'){st.cur=st.cur.slice(0,-1);save();draw();return}
   if(/^[a-z]$/.test(k)&&st.cur.length<n){st.cur+=k;save();draw();const t=$('r'+st.rows.length)?.children[st.cur.length-1];t&&t.classList.add('pop')}
 }
-function maxHints(){return Math.min(st.clue&&!st.hint?3:2,st.word.length-1)}
+function maxHints(){return Math.min((st.clue&&!st.hint?3:2)+(st.subj?1:0),st.word.length-1+(st.subj?1:0))}
 function hint(){
   if(st.over||st.hints.length>=maxHints())return;
-  if(st.clue&&!st.hint&&!st.hints.some(h=>h.startsWith('Meaning'))){st.hints.push('Meaning: '+st.clue)}
+  if(st.subj&&SUBJ[st.subj]&&!st.hints.some(h=>h.startsWith('It'))){st.hints.push('It\'s a '+SUBJ[st.subj]+' word')}
+  else if(st.clue&&!st.hint&&!st.hints.some(h=>h.startsWith('Meaning'))){st.hints.push('Meaning: '+st.clue)}
   else{
     const known=new Set();st.rows.forEach(g=>score(g,st.word).forEach((x,i)=>{if(x==='hit')known.add(i)}));
     st.hints.forEach(h=>{const m=/^Letter (\d+)/.exec(h);if(m)known.add(+m[1]-1)});
